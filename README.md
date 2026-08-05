@@ -21,8 +21,7 @@ pnpm build
 pnpm validate
 ```
 
-The production artifact is written to `dist/`.
-
+The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment.
 ## Deployment
 
 GitHub Actions validates pull requests and uploads the exact validated `dist/` artifact on pushes to `main`. The production deploy job publishes that artifact to the `fideslayer-landing` Cloudflare Pages project.

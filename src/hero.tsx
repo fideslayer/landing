@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { APP_URL } from "./app-url";
 
 function ParkingGateSvg() {
   return (
@@ -90,7 +91,7 @@ export function HeroSection() {
             FidesLayer is the parking gate between agent-built software and production: coordinated QA agents validate release readiness, surface blockers, and prepare the human sign-off.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="mailto:ofek.gabay.he@gmail.com?subject=FidesLayer%20early%20access">Validate release</a>
+            <a className="button primary" href={APP_URL}>Login / Register</a>
             <a className="button secondary" href="#product-crawl">Watch agents crawl</a>
           </div>
         </div>

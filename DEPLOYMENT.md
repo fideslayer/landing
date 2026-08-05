@@ -13,7 +13,7 @@ The site is deployed from GitHub Actions to Cloudflare Pages project `fideslayer
 5. Configure the Pages custom domain for `fideslayer.com` (or the approved landing hostname) and verify DNS/TLS after the first deploy.
 6. Protect the `production` environment if human approval is required.
 
-The workflow does not rebuild in the deploy job: it deploys the exact `dist/` artifact produced by the validation job.
+The workflow does not rebuild in the deploy job: it deploys the exact `dist/` artifact produced by the validation job. The build accepts the non-secret `VITE_APP_URL` variable so each environment can point Login / Register at its matching FidesLayer app host.
 
 ## Verification boundary
 

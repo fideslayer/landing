@@ -1,4 +1,5 @@
 import { BlockingRegressionsSection, CtaSection, EvidenceSection, ProductCrawlSection, ProofBand, WorkflowSection } from "./sections";
+import { APP_URL } from "./app-url";
 import { HeroSection } from "./hero";
 
 function App() {
@@ -14,7 +15,7 @@ function App() {
           <a href="#regressions">Regressions</a>
           <a href="#workflow">TrustOps</a>
           <a href="#evidence">Evidence</a>
-          <a href="#early-access">Early access</a>
+          <a href={APP_URL}>Login / Register</a>
         </nav>
       </header>
 
