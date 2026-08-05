@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AgentGraphAnimation } from "./agent-graph";
+import { APP_URL } from "./app-url";
 import { workflowLoopParts } from "./content";
 
 export function ProofBand() {
@@ -273,9 +274,8 @@ export function CtaSection() {
       <p>
         FidesLayer is being shaped around teams that already know which manual release checks slow them down. Share the flow you want agents to validate first.
       </p>
-      <div className="contact-actions" aria-label="Contact Ofek">
-        <a className="button primary" href="mailto:ofek.gabay.he@gmail.com?subject=FidesLayer%20pilot%20flow">Email Ofek</a>
-        <a className="button secondary" href="tel:+972523000346">+972 52 300 0346</a>
+      <div className="contact-actions" aria-label="FidesLayer application access">
+        <a className="button primary" href={APP_URL}>Login / Register</a>
       </div>
     </section>
   );
