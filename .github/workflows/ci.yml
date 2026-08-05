@@ -30,6 +30,8 @@ jobs:
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm screenshots:test
       - uses: actions/upload-artifact@v4
         with:
           name: landing-dist-${{ github.sha }}

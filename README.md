@@ -19,7 +19,19 @@ Useful checks:
 pnpm lint
 pnpm build
 pnpm validate
+pnpm screenshots:test
 ```
+
+## Visual regression screenshots
+
+The landing page has committed Playwright screenshots for desktop and mobile under [`docs/screenshots/pre-push/`](./docs/screenshots/pre-push/). The pre-push hook runs lint, build, and screenshot verification. If a UI change is intentional, refresh the baselines and stage them with the UI change:
+
+```bash
+pnpm screenshots:update
+# inspect the generated images, then stage them
+```
+
+A push is rejected when the rendered page differs from the committed screenshots or when refreshed screenshots are left unstaged. CI runs the same screenshot contract on pull requests.
 
 The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment.
 ## Deployment

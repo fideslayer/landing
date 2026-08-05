@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+pnpm validate
+pnpm screenshots:test
+
+if ! git diff --quiet -- docs/screenshots/pre-push; then
+  printf '%s\n' "pre-push: screenshot baselines have unstaged changes." >&2
+  printf '%s\n' "Stage the updated files under docs/screenshots/pre-push and push again." >&2
+  git diff --name-only -- docs/screenshots/pre-push >&2
+  exit 1
+fi
+
+untracked_screenshots="$(git ls-files --others --exclude-standard -- docs/screenshots/pre-push)"
+if [ -n "$untracked_screenshots" ]; then
+  printf '%s\n' "pre-push: screenshot baselines include untracked files." >&2
+  printf '%s\n' "Stage the generated files under docs/screenshots/pre-push and push again." >&2
+  printf '%s\n' "$untracked_screenshots" >&2
+  exit 1
+fi
