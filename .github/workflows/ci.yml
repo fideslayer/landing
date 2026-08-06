@@ -27,6 +27,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm lint:a11y
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}

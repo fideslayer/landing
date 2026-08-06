@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+printf '%s\n' 'Running accessibility lint...'
+pnpm lint:a11y
+
 pnpm validate
 pnpm screenshots:test
 
