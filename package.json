@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
     "screenshots:test": "playwright test",
+    "test:wcag": "playwright test tests/wcag.spec.ts",
     "screenshots:update": "playwright test --update-snapshots",
     "validate": "pnpm lint && pnpm build",
     "prepare": "husky"
@@ -21,6 +22,7 @@
     "react-error-boundary": "^6.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.51.0",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.12",

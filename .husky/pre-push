@@ -4,6 +4,9 @@ set -eu
 printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
 
+printf '%s\n' 'Running WCAG browser audit...'
+pnpm test:wcag
+
 pnpm validate
 pnpm screenshots:test
 
