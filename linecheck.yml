@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
+
+rules:
+  - pattern: "**/*.tsx"
+    warn: 200
+    warn_message: "Getting long — consider splitting into smaller components"
+    error: 400
+    error_message: "Too large to review easily; split this file before merging"
+  - pattern: "**/*.ts"
+    warn: 200
+    warn_message: "Getting long — consider splitting into smaller modules"
+    error: 400
+    error_message: "Too large to review easily; split this file before merging"
+  - pattern: "**/*.css"
+    # styles.css predates this check at ~1500 lines; warn-only until it is split.
+    warn: 400
+    warn_message: "Stylesheet is growing — consider splitting by section"
+
+exclude:
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "pnpm-lock.yaml"
+  - "docs/screenshots/**"
+  - "test-results/**"
+  - "playwright-report/**"
