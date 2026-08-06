@@ -1421,6 +1421,68 @@ h3 {
   margin-top: 30px;
 }
 
+.error-boundary {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 32px 24px;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(245, 158, 11, 0.2), transparent 32%),
+    #08090b;
+}
+
+.error-boundary-card {
+  width: min(100%, 680px);
+  padding: clamp(28px, 6vw, 64px);
+  border: 1px solid rgba(247, 243, 234, 0.16);
+  background: rgba(247, 243, 234, 0.05);
+  box-shadow: 12px 12px 0 rgba(245, 158, 11, 0.18);
+}
+
+.error-boundary-card .brand-mark {
+  margin-bottom: 30px;
+}
+
+.error-boundary-card h1 {
+  max-width: 560px;
+  margin-bottom: 18px;
+  font-size: clamp(42px, 7vw, 76px);
+}
+
+.error-boundary-card > p:not(.eyebrow) {
+  max-width: 520px;
+  color: #b8b8b8;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.error-boundary-card .hero-actions {
+  margin-top: 28px;
+}
+
+.error-boundary-card button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.error-boundary-card button:focus-visible,
+.error-boundary-card a:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .error-boundary-card {
+    box-shadow: 7px 7px 0 rgba(245, 158, 11, 0.18);
+  }
+
+  .error-boundary-card .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
