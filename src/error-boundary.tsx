@@ -3,6 +3,7 @@ import {
   type FallbackProps,
 } from "react-error-boundary";
 import type { ReactNode } from "react";
+import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 
 type ErrorBoundaryProperties = {
   children: ReactNode;
@@ -12,9 +13,7 @@ function ErrorFallback({ resetErrorBoundary }: FallbackProps) {
   return (
     <main className="error-boundary" role="alert" aria-labelledby="error-boundary-title">
       <div className="error-boundary-card">
-        <span className="brand-mark" aria-hidden="true">
-          F
-        </span>
+        <img src={placeholderIconUrl} alt="" className="brand-mark" aria-hidden="true" />
         <p className="eyebrow">FidesLayer</p>
         <h1 id="error-boundary-title">This page hit an unexpected error.</h1>
         <p>

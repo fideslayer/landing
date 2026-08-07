@@ -17,7 +17,12 @@ jobs:
     name: Lint and build
     runs-on: ubuntu-latest
     steps:
+      # The landing imports the private fideslayer/assets submodule. Configure
+      # ASSETS_REPO_TOKEN with read-only access to that repository in Actions.
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.ASSETS_REPO_TOKEN || github.token }}
       - uses: pnpm/action-setup@v4
         with:
           version: 10.6.3
