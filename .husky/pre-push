@@ -10,7 +10,7 @@ pnpm test:wcag
 pnpm validate
 
 printf '%s\n' 'Running lint-staged screenshot generation...'
-pnpm exec lint-staged
+pnpm exec lint-staged --diff=HEAD^...HEAD
 pnpm screenshots:test
 
 if ! git diff --quiet -- docs/screenshots/pre-push; then
