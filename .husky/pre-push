@@ -8,8 +8,15 @@ printf '%s\n' 'Running WCAG browser audit...'
 pnpm test:wcag
 
 pnpm validate
-printf '%s\n' 'Generating screenshot baselines...'
-pnpm exec playwright test --update-snapshots=all
+
+changed_files="$(git diff --name-only HEAD^ HEAD)"
+if printf '%s\n' "$changed_files" | grep -Eq '^(src/|assets/|public/|index.html|vite.config|playwright.config|tests/)' \
+  && ! printf '%s\n' "$changed_files" | grep -q '^docs/screenshots/pre-push/'; then
+  printf '%s\n' 'Generating screenshot baselines...'
+  pnpm exec playwright test --update-snapshots=all
+else
+  printf '%s\n' 'Skipping screenshot regeneration; validating committed baselines.'
+fi
 pnpm screenshots:test
 
 if ! git diff --quiet -- docs/screenshots/pre-push; then
