@@ -8,6 +8,8 @@ printf '%s\n' 'Running WCAG browser audit...'
 pnpm test:wcag
 
 pnpm validate
+printf '%s\n' 'Generating screenshot baselines...'
+pnpm screenshots:update
 pnpm screenshots:test
 
 if ! git diff --quiet -- docs/screenshots/pre-push; then
