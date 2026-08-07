@@ -28,11 +28,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm lint:a11y
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:wcag
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm screenshots:test
       - uses: actions/upload-artifact@v4
         with:
