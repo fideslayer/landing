@@ -9,7 +9,7 @@ pnpm test:wcag
 
 pnpm validate
 printf '%s\n' 'Generating screenshot baselines...'
-pnpm screenshots:update
+pnpm exec playwright test --update-snapshots=all
 pnpm screenshots:test
 
 if ! git diff --quiet -- docs/screenshots/pre-push; then
