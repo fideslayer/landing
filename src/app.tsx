@@ -1,5 +1,5 @@
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
-import { APP_URL } from "./app-url";
+import { APP_URL, DOCS_URL } from "./app-url";
 import { BlockingRegressionsSection, CtaSection, EvidenceSection, ProductCrawlSection, ProofBand, WorkflowSection } from "./sections";
 import { HeroSection } from "./hero";
 
@@ -16,6 +16,7 @@ function App() {
           <a href="#regressions">Regressions</a>
           <a href="#workflow">TrustOps</a>
           <a href="#evidence">Evidence</a>
+          <a href={DOCS_URL}>Docs</a>
           <a href={APP_URL}>Login / Register</a>
         </nav>
       </header>
