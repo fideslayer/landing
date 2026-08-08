@@ -27,12 +27,49 @@ function ParkingGateSvg() {
       <g id="gateArm" transform="translate(180,215) rotate(0)">
         <g clipPath="url(#gate-arm-clip)">
           <rect x="0" y="-14" width="300" height="28" fill="#e8e8e8" />
-          <rect x="30" y="-14" width="40" height="28" fill="#e03535" transform="skewX(-20)" />
-          <rect x="110" y="-14" width="40" height="28" fill="#e03535" transform="skewX(-20)" />
-          <rect x="190" y="-14" width="40" height="28" fill="#e03535" transform="skewX(-20)" />
-          <rect x="270" y="-14" width="40" height="28" fill="#e03535" transform="skewX(-20)" />
+          <rect
+            x="30"
+            y="-14"
+            width="40"
+            height="28"
+            fill="#e03535"
+            transform="skewX(-20)"
+          />
+          <rect
+            x="110"
+            y="-14"
+            width="40"
+            height="28"
+            fill="#e03535"
+            transform="skewX(-20)"
+          />
+          <rect
+            x="190"
+            y="-14"
+            width="40"
+            height="28"
+            fill="#e03535"
+            transform="skewX(-20)"
+          />
+          <rect
+            x="270"
+            y="-14"
+            width="40"
+            height="28"
+            fill="#e03535"
+            transform="skewX(-20)"
+          />
         </g>
-        <rect x="0" y="-14" width="300" height="28" rx="14" fill="none" stroke="#3a3f46" strokeWidth="2" />
+        <rect
+          x="0"
+          y="-14"
+          width="300"
+          height="28"
+          rx="14"
+          fill="none"
+          stroke="#3a3f46"
+          strokeWidth="2"
+        />
         <circle cx="0" cy="0" r="18" fill="#3a3f46" />
         <circle cx="0" cy="0" r="7" fill="#9aa0a8" />
       </g>
@@ -56,14 +93,25 @@ export function HeroSection() {
     }
 
     const updateGate = () => {
-      const range = Math.max(1, (scene.offsetHeight - window.innerHeight) * 0.34);
-      const progress = Math.max(0, Math.min(1, (window.scrollY - scene.offsetTop) / range));
-      const angle = -Math.round(Math.max(0, Math.min(86, ((progress - 0.03) / 0.24) * 86)));
+      const range = Math.max(
+        1,
+        (scene.offsetHeight - window.innerHeight) * 0.34,
+      );
+      const progress = Math.max(
+        0,
+        Math.min(1, (window.scrollY - scene.offsetTop) / range),
+      );
+      const angle = -Math.round(
+        Math.max(0, Math.min(86, ((progress - 0.03) / 0.24) * 86)),
+      );
       const cleared = progress > 0.24;
 
       root.style.setProperty("--gate-progress", String(progress));
       root.style.setProperty("--gate-light", cleared ? "#22c55e" : "#ff5252");
-      arm.setAttribute("transform", `translate(180,215) rotate(${String(angle)})`);
+      arm.setAttribute(
+        "transform",
+        `translate(180,215) rotate(${String(angle)})`,
+      );
       light.setAttribute("fill", cleared ? "#22c55e" : "#ff5252");
       light.style.opacity = String(0.55 + progress * 0.45);
       state.textContent = cleared ? "READY FOR SIGN-OFF" : "AGENTS VALIDATING";
@@ -82,24 +130,38 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="release-gate-scene" aria-label="FidesLayer release gate">
+    <section
+      className="release-gate-scene"
+      aria-label="FidesLayer release gate"
+    >
       <div className="release-gate-stage">
         <div className="hero-copy">
           <p className="eyebrow">Agentic Trust Layer / TrustOps</p>
           <h1>Production opens after validation.</h1>
           <p className="hero-text">
-            FidesLayer is the parking gate between agent-built software and production: coordinated QA agents validate release readiness, surface blockers, and prepare the human sign-off.
+            FidesLayer is the parking gate between agent-built software and
+            production: coordinated QA agents validate release readiness,
+            surface blockers, and prepare the human sign-off.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href={APP_URL}>Login / Register</a>
-            <a className="button secondary" href="#product-crawl">Watch agents crawl</a>
+            <a className="button primary" href={APP_URL}>
+              Login / Register
+            </a>
+            <a className="button secondary" href="#product-crawl">
+              Watch agents crawl
+            </a>
           </div>
         </div>
 
-        <div className="gate-visual" aria-label="Parking barrier release gate visualization">
+        <div
+          className="gate-visual"
+          aria-label="Parking barrier release gate visualization"
+        >
           <div className="status-card">
             <span>validation status</span>
-            <div className="status-bar" aria-hidden="true"><i /></div>
+            <div className="status-bar" aria-hidden="true">
+              <i />
+            </div>
             <strong id="releaseGateState">AGENTS VALIDATING</strong>
           </div>
           <div className="gate-plate">

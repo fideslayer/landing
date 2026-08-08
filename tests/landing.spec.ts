@@ -4,7 +4,8 @@ test("landing page matches the committed visual contract", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });
   await page.addStyleTag({
-    content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
+    content:
+      "*, *::before, *::after { animation: none !important; transition: none !important; }",
   });
   await expect(page).toHaveScreenshot("landing.png", {
     animations: "disabled",
