@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { productGraphCrawlTarget, productGraphData, type ProductGraphNode } from "./agent-graph-data";
+import {
+  productGraphCrawlTarget,
+  productGraphData,
+  type ProductGraphNode,
+} from "./agent-graph-data";
 
 const MAX_RENDERED_NODES = 360;
 const VIEW_BOX_WIDTH = 1000;
@@ -40,17 +44,35 @@ function useDiscoveredCount(): number {
 export function AgentGraphAnimation() {
   const discoveredCount = useDiscoveredCount();
   const renderedCount = Math.min(discoveredCount, MAX_RENDERED_NODES);
-  const visibleNodes = useMemo(() => productGraphData.nodes.slice(0, renderedCount), [renderedCount]);
-  const visibleIds = useMemo(() => new Set(visibleNodes.map((node) => node.id)), [visibleNodes]);
-  const positions = useMemo(() => new Map(visibleNodes.map((node) => [node.id, projectNode(node)])), [visibleNodes]);
+  const visibleNodes = useMemo(
+    () => productGraphData.nodes.slice(0, renderedCount),
+    [renderedCount],
+  );
+  const visibleIds = useMemo(
+    () => new Set(visibleNodes.map((node) => node.id)),
+    [visibleNodes],
+  );
+  const positions = useMemo(
+    () => new Map(visibleNodes.map((node) => [node.id, projectNode(node)])),
+    [visibleNodes],
+  );
   const visibleLinks = useMemo(
-    () => productGraphData.links.filter((link) => visibleIds.has(link.source) && visibleIds.has(link.target)),
+    () =>
+      productGraphData.links.filter(
+        (link) => visibleIds.has(link.source) && visibleIds.has(link.target),
+      ),
     [visibleIds],
   );
-  const labeledNodes = visibleNodes.filter((node, index) => node.kind === "root" || (node.kind === "flow" && index < 90));
+  const labeledNodes = visibleNodes.filter(
+    (node, index) =>
+      node.kind === "root" || (node.kind === "flow" && index < 90),
+  );
 
   return (
-    <div className="agent-graph-shell" aria-label="Agents crawl product flows to map edge cases">
+    <div
+      className="agent-graph-shell"
+      aria-label="Agents crawl product flows to map edge cases"
+    >
       <div className="graph-header">
         <span>agent crawl map</span>
         <strong>Product understanding expands outward</strong>
@@ -63,8 +85,18 @@ export function AgentGraphAnimation() {
         viewBox={`0 0 ${String(VIEW_BOX_WIDTH)} ${String(VIEW_BOX_HEIGHT)}`}
       >
         <defs>
-          <pattern id="crawl-grid" width="64" height="64" patternUnits="userSpaceOnUse">
-            <path d="M64 0H0V64" fill="none" stroke="rgba(8,9,11,0.08)" strokeWidth="1" />
+          <pattern
+            id="crawl-grid"
+            width="64"
+            height="64"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M64 0H0V64"
+              fill="none"
+              stroke="rgba(8,9,11,0.08)"
+              strokeWidth="1"
+            />
           </pattern>
           <radialGradient id="crawl-glow" cx="50%" cy="45%" r="62%">
             <stop offset="0" stopColor="rgba(245,158,11,0.2)" />
@@ -103,7 +135,9 @@ export function AgentGraphAnimation() {
                 transform={`translate(${String(position.x)} ${String(position.y)})`}
               >
                 <polygon points="0,-9 15,0 0,9 -15,0" />
-                <circle r={node.kind === "root" ? 8 : node.kind === "flow" ? 5 : 3} />
+                <circle
+                  r={node.kind === "root" ? 8 : node.kind === "flow" ? 5 : 3}
+                />
               </g>
             );
           })}
@@ -113,14 +147,21 @@ export function AgentGraphAnimation() {
             const position = positions.get(node.id);
             if (position === undefined) return null;
             return (
-              <text key={`label-${node.id}`} x={position.x + 14} y={position.y - 10}>
+              <text
+                key={`label-${node.id}`}
+                x={position.x + 14}
+                y={position.y - 10}
+              >
                 {node.label}
               </text>
             );
           })}
         </g>
       </svg>
-      <div className="graph-crawl-readout">Crawling product map {String(discoveredCount).padStart(4, "0")}/1000 · SVG probabilistic discovery</div>
+      <div className="graph-crawl-readout">
+        Crawling product map {String(discoveredCount).padStart(4, "0")}/1000 ·
+        SVG probabilistic discovery
+      </div>
       <div className="graph-footer">
         <span>critical paths</span>
         <span>hidden states</span>

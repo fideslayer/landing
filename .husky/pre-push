@@ -5,6 +5,9 @@ printf '%s\n' 'Running accessibility lint...'
 pnpm lint:a11y
 
 printf '%s\n' 'Running WCAG browser audit...'
+printf '%s\n' 'Running formatting check...'
+pnpm format:check
+
 pnpm test:wcag
 
 pnpm validate

@@ -11,14 +11,23 @@ type ErrorBoundaryProperties = {
 
 function ErrorFallback({ resetErrorBoundary }: FallbackProps) {
   return (
-    <main className="error-boundary" role="alert" aria-labelledby="error-boundary-title">
+    <main
+      className="error-boundary"
+      role="alert"
+      aria-labelledby="error-boundary-title"
+    >
       <div className="error-boundary-card">
-        <img src={placeholderIconUrl} alt="" className="brand-mark" aria-hidden="true" />
+        <img
+          src={placeholderIconUrl}
+          alt=""
+          className="brand-mark"
+          aria-hidden="true"
+        />
         <p className="eyebrow">FidesLayer</p>
         <h1 id="error-boundary-title">This page hit an unexpected error.</h1>
         <p>
-          The page could not load correctly. Refresh to try again, or return to the top of the
-          site.
+          The page could not load correctly. Refresh to try again, or return to
+          the top of the site.
         </p>
         <div className="hero-actions">
           <button

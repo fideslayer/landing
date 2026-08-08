@@ -22,9 +22,42 @@ type ProductGraphData = {
 };
 
 const TOTAL_PRODUCT_STATES = 1000;
-const flowNames = ["Auth", "Checkout", "Settings", "Reports", "Billing", "Invite", "Onboarding", "Search", "Export", "Admin"];
-const surfaceNames = ["Signup", "SSO", "Payment", "Roles", "Audit", "Webhook", "Upload", "Filter", "Dashboard", "Notification"];
-const edgeNames = ["Timeout", "Empty cart", "Role drift", "Retry", "Quota", "Expired token", "No data", "Rollback", "Partial sync", "Rate limit"];
+const flowNames = [
+  "Auth",
+  "Checkout",
+  "Settings",
+  "Reports",
+  "Billing",
+  "Invite",
+  "Onboarding",
+  "Search",
+  "Export",
+  "Admin",
+];
+const surfaceNames = [
+  "Signup",
+  "SSO",
+  "Payment",
+  "Roles",
+  "Audit",
+  "Webhook",
+  "Upload",
+  "Filter",
+  "Dashboard",
+  "Notification",
+];
+const edgeNames = [
+  "Timeout",
+  "Empty cart",
+  "Role drift",
+  "Retry",
+  "Quota",
+  "Expired token",
+  "No data",
+  "Rollback",
+  "Partial sync",
+  "Rate limit",
+];
 
 function random(seed: number) {
   let value = seed;
@@ -34,7 +67,11 @@ function random(seed: number) {
   };
 }
 
-function nodeKind(index: number, depth: number, roll: number): ProductGraphNode["kind"] {
+function nodeKind(
+  index: number,
+  depth: number,
+  roll: number,
+): ProductGraphNode["kind"] {
   if (index === 0) return "root";
   if (depth <= 1) return "flow";
   if (roll > 0.72) return "edge";
@@ -43,11 +80,15 @@ function nodeKind(index: number, depth: number, roll: number): ProductGraphNode[
 
 function labelFor(kind: ProductGraphNode["kind"], index: number, roll: number) {
   if (kind === "root") return "Product";
-  const names = kind === "flow" ? flowNames : kind === "surface" ? surfaceNames : edgeNames;
+  const names =
+    kind === "flow" ? flowNames : kind === "surface" ? surfaceNames : edgeNames;
   return `${names[Math.floor(roll * names.length) % names.length]} ${String(index).padStart(3, "0")}`;
 }
 
-function linkKind(kind: ProductGraphNode["kind"], parentId: string): ProductGraphLink["kind"] {
+function linkKind(
+  kind: ProductGraphNode["kind"],
+  parentId: string,
+): ProductGraphLink["kind"] {
   if (parentId === "product") return "primary";
   if (kind === "edge") return "edge";
   return "secondary";
@@ -55,12 +96,24 @@ function linkKind(kind: ProductGraphNode["kind"], parentId: string): ProductGrap
 
 function buildProductGraph(): ProductGraphData {
   const next = random(42_019);
-  const nodes: ProductGraphNode[] = [{ id: "product", label: "Product", kind: "root", discoveryChance: 1, fx: 0, fy: 0, fz: 0, val: 10 }];
+  const nodes: ProductGraphNode[] = [
+    {
+      id: "product",
+      label: "Product",
+      kind: "root",
+      discoveryChance: 1,
+      fx: 0,
+      fy: 0,
+      fz: 0,
+      val: 10,
+    },
+  ];
   const links: ProductGraphLink[] = [];
   const depthById = new Map<string, number>([["product", 0]]);
 
   for (let index = 1; index < TOTAL_PRODUCT_STATES; index += 1) {
-    const parentIndex = index < 16 ? 0 : Math.floor(next() * Math.max(1, index * 0.62));
+    const parentIndex =
+      index < 16 ? 0 : Math.floor(next() * Math.max(1, index * 0.62));
     const parent = nodes[parentIndex] ?? nodes[0];
     const depth = (depthById.get(parent.id) ?? 0) + 1;
     const angle = next() * Math.PI * 2;
@@ -69,8 +122,10 @@ function buildProductGraph(): ProductGraphData {
     const kind = nodeKind(index, depth, next());
     const id = `state-${String(index).padStart(4, "0")}`;
     const laneLift = kind === "edge" ? -22 : kind === "surface" ? -8 : 18;
-    const chanceBase = kind === "edge" ? 0.012 : kind === "surface" ? 0.018 : 0.034;
-    const discoveryChance = chanceBase + next() * (kind === "flow" ? 0.05 : 0.024);
+    const chanceBase =
+      kind === "edge" ? 0.012 : kind === "surface" ? 0.018 : 0.034;
+    const discoveryChance =
+      chanceBase + next() * (kind === "flow" ? 0.05 : 0.024);
 
     nodes.push({
       id,
@@ -83,7 +138,11 @@ function buildProductGraph(): ProductGraphData {
       fz: laneLift + depth * 4 + (next() - 0.5) * 30,
       val: kind === "flow" ? 6 : kind === "surface" ? 4 : 3,
     });
-    links.push({ source: parent.id, target: id, kind: linkKind(kind, parent.id) });
+    links.push({
+      source: parent.id,
+      target: id,
+      kind: linkKind(kind, parent.id),
+    });
     depthById.set(id, depth);
   }
 

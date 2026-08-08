@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "format:check": "prettier --check index.html lint-staged.config.mjs README.md src tests",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
     "screenshots:test": "playwright test",
     "test:wcag": "playwright test tests",
@@ -35,6 +36,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
+    "prettier": "^3.9.6",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

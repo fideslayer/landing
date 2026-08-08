@@ -1,6 +1,13 @@
 import placeholderIconUrl from "../assets/logos/fideslayer-placeholder.svg";
 import { APP_URL, DOCS_URL } from "./app-url";
-import { BlockingRegressionsSection, CtaSection, EvidenceSection, ProductCrawlSection, ProofBand, WorkflowSection } from "./sections";
+import {
+  BlockingRegressionsSection,
+  CtaSection,
+  EvidenceSection,
+  ProductCrawlSection,
+  ProofBand,
+  WorkflowSection,
+} from "./sections";
 import { HeroSection } from "./hero";
 
 function App() {
@@ -8,7 +15,12 @@ function App() {
     <div className="page-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="FidesLayer home">
-          <img src={placeholderIconUrl} alt="" className="brand-mark" aria-hidden="true" />
+          <img
+            src={placeholderIconUrl}
+            alt=""
+            className="brand-mark"
+            aria-hidden="true"
+          />
           <span>FidesLayer</span>
         </a>
         <nav aria-label="Primary navigation">

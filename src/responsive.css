@@ -65,8 +65,15 @@
     background:
       linear-gradient(rgba(247, 243, 234, 0.07) 1px, transparent 1px),
       linear-gradient(90deg, rgba(247, 243, 234, 0.07) 1px, transparent 1px),
-      radial-gradient(circle at 50% 50%, rgba(245, 196, 105, 0.16), transparent 58%);
-    background-size: 34px 34px, 34px 34px, 100% 100%;
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(245, 196, 105, 0.16),
+        transparent 58%
+      );
+    background-size:
+      34px 34px,
+      34px 34px,
+      100% 100%;
   }
 
   .status-card {
