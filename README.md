@@ -8,7 +8,10 @@ This repository intentionally contains only the public landing page. The authent
 
 Requirements: Node.js 20+ and pnpm 10.
 
+The site imports brand assets from the [`fideslayer/assets`](https://github.com/fideslayer/assets) repository through the `assets/` git submodule, so initialize submodules before building:
+
 ```bash
+git submodule update --init
 pnpm install
 pnpm dev
 ```

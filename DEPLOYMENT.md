@@ -6,7 +6,7 @@ The site is deployed from GitHub Actions to Cloudflare Pages project `fideslayer
 
 1. Create a Cloudflare Pages project named `fideslayer-landing` using Direct Upload.
 2. Create a custom API token restricted to the target Cloudflare account with **Account → Cloudflare Pages → Edit**.
-3. Create a GitHub Actions environment named `production` in `tupe12334/fideslayer-landing`.
+3. Create a GitHub Actions environment named `production` in `fideslayer/landing`.
 4. Add these environment secrets:
    - `CLOUDFLARE_API_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
