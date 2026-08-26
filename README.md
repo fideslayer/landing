@@ -12,7 +12,7 @@ The site imports brand assets from the [`fideslayer/assets`](https://github.com/
 
 ```bash
 git submodule update --init
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
