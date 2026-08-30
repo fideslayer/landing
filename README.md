@@ -19,8 +19,9 @@ pnpm dev
 Useful checks:
 
 ```bash
-pnpm lint
-pnpm build
+pnpm lint:a11y
+pnpm format:check
+pnpm test:wcag
 pnpm validate
 pnpm screenshots:test
 ```
