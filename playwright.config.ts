@@ -14,6 +14,7 @@ export default defineConfig({
   },
   webServer: {
     command: "pnpm dev --host 127.0.0.1 --port 4173",
+    env: { ...process.env, VITE_APP_URL: "\t" },
     url: "http://127.0.0.1:4173",
     // Always start this checkout's Vite server so tests cannot target another worktree.
     reuseExistingServer: false,
