@@ -4,14 +4,28 @@ import test from "node:test";
 
 const packageManifestUrl = new URL("../package.json", import.meta.url);
 
-test("package manifest prevents npm publication", async () => {
+async function readPackageManifest() {
   // The URL is a module-local constant, not caller-controlled input.
   // eslint-disable-next-line security/detect-non-literal-fs-filename
-  const manifest = JSON.parse(await readFile(packageManifestUrl, "utf8"));
+  return JSON.parse(await readFile(packageManifestUrl, "utf8"));
+}
+
+test("package manifest prevents npm publication", async () => {
+  const manifest = await readPackageManifest();
 
   assert.equal(
     manifest.private,
     true,
     "The public landing package must remain private to prevent npm publication.",
+  );
+});
+
+test("package manifest pins pnpm to an exact version", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.match(
+    manifest.packageManager,
+    /^pnpm@\d+\.\d+\.\d+$/,
+    "The package manager must be a pnpm exact version for reproducible local checks.",
   );
 });
