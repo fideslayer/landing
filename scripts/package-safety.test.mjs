@@ -29,3 +29,12 @@ test("package manifest pins pnpm to an exact version", async () => {
     "The package manager must be a pnpm exact version for reproducible local checks.",
   );
 });
+
+test("production builds run the package-safety contract", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.ok(
+    manifest.scripts.build.startsWith("pnpm test:package-safety &&"),
+    "The production build must run package-safety before compiling the landing site.",
+  );
+});
