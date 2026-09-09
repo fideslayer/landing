@@ -21,4 +21,11 @@ test("release gate becomes ready after scrolling through its validation range", 
 
   await expect(state).toHaveText("READY FOR SIGN-OFF");
   await expect(gateArm).toHaveAttribute("transform", /rotate\(-86\)/);
+
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+
+  await expect(state).toHaveText("AGENTS VALIDATING");
+  await expect(gateArm).toHaveAttribute("transform", /rotate\(0\)/);
 });
