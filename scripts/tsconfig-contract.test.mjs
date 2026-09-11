@@ -29,3 +29,13 @@ test("tsconfig rejects unused parameters so dead code fails the build", async ()
     "noUnusedParameters must stay enabled so unused parameters are caught before merge.",
   );
 });
+
+test("tsconfig rejects imports whose filename casing differs by platform", async () => {
+  const tsconfig = await readTsconfig();
+
+  assert.equal(
+    tsconfig.compilerOptions.forceConsistentCasingInFileNames,
+    true,
+    "forceConsistentCasingInFileNames must stay enabled so imports work on case-sensitive file systems.",
+  );
+});
