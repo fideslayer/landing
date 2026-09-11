@@ -1,4 +1,10 @@
-const DEFAULT_APP_URL = "https://app.fideslayer.com";
+import { resolveAppUrl } from "./resolve-app-url";
+
 export const DOCS_URL = "https://docs.fideslayer.com";
 
-export const APP_URL = import.meta.env.VITE_APP_URL?.trim() || DEFAULT_APP_URL;
+function readConfiguredAppUrl(): string | undefined {
+  const configuredAppUrl: unknown = import.meta.env.VITE_APP_URL;
+  return typeof configuredAppUrl === "string" ? configuredAppUrl : undefined;
+}
+
+export const APP_URL = resolveAppUrl(readConfiguredAppUrl());
