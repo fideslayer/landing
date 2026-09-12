@@ -24,6 +24,7 @@ pnpm format:check
 pnpm test:wcag
 pnpm validate
 pnpm screenshots:test
+pnpm test:package-safety
 ```
 
 ## Visual regression screenshots
