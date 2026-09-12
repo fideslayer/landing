@@ -63,6 +63,16 @@ test("format check covers the accessibility ESLint configuration", async () => {
   );
 });
 
+test("format check covers the package manifest", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.match(
+    manifest.scripts["format:check"],
+    /\bpackage\.json\b/,
+    "The format check must include package.json so the tooling manifest cannot drift from the repository's formatting standard.",
+  );
+});
+
 test("pre-push hook aborts on the first failed validation", async () => {
   const hook = await readPrePushHook();
 
