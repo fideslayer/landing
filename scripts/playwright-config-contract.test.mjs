@@ -10,3 +10,9 @@ test("browser audits fail when their dedicated Vite port is occupied", async () 
     /command: "pnpm dev --host 127\.0\.0\.1 --port 4173 --strictPort"/,
   );
 });
+
+test("browser fallback coverage uses a whitespace-only app URL setting", async () => {
+  const playwrightConfig = await readText(playwrightConfigUrl);
+
+  assert.match(playwrightConfig, /VITE_APP_URL: "\\t"/);
+});
