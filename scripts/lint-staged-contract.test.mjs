@@ -17,13 +17,15 @@ test("lint-staged regenerates screenshot baselines for staged UI changes", async
   );
 
   const [pattern, task] = entries[0];
-  const patternMatch = pattern.match(/^src\/\*\*\/\*\.\{([a-z,]+)\}$/);
+  const patternMatch = pattern.match(
+    /^src\/\*\*\/\*\.\{(?<extensions>[a-z,]+)\}$/,
+  );
   assert.ok(
     patternMatch,
     'The lint-staged rule must be the glob "src/**/*.{<extensions>}" so it only ever covers src/ source files.',
   );
 
-  const extensions = patternMatch[1].split(",").sort();
+  const extensions = patternMatch.groups.extensions.split(",").toSorted();
   assert.deepEqual(
     extensions,
     ["css", "ts", "tsx"],
