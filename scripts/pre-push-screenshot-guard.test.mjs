@@ -24,3 +24,27 @@ test("pre-push blocks both tracked and untracked screenshot baseline churn", asy
     "The pre-push hook must reject untracked screenshot baselines.",
   );
 });
+
+test("pre-push regenerates screenshots before verifying them", async () => {
+  const hook = await readPrePushHook();
+
+  const lintStagedIndex = hook.indexOf(
+    "pnpm exec lint-staged --diff=HEAD^...HEAD",
+  );
+  const screenshotsTestIndex = hook.indexOf("pnpm screenshots:test");
+
+  assert.notEqual(
+    lintStagedIndex,
+    -1,
+    "The pre-push hook must run lint-staged to regenerate screenshot baselines.",
+  );
+  assert.notEqual(
+    screenshotsTestIndex,
+    -1,
+    "The pre-push hook must run screenshots:test to verify screenshot baselines.",
+  );
+  assert.ok(
+    lintStagedIndex < screenshotsTestIndex,
+    "lint-staged must regenerate screenshot baselines before screenshots:test verifies them.",
+  );
+});
