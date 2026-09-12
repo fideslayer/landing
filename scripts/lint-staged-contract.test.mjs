@@ -17,15 +17,17 @@ test("lint-staged regenerates screenshot baselines for staged UI changes", async
   );
 
   const [pattern, task] = entries[0];
-  for (const extension of ["ts", "tsx", "css"]) {
-    assert.ok(
-      pattern.includes(extension),
-      `The lint-staged rule must match staged "*.${extension}" sources under src/.`,
-    );
-  }
+  const patternMatch = pattern.match(/^src\/\*\*\/\*\.\{([a-z,]+)\}$/);
   assert.ok(
-    pattern.startsWith("src/"),
-    "The lint-staged rule must be scoped to the src/ directory.",
+    patternMatch,
+    'The lint-staged rule must be the glob "src/**/*.{<extensions>}" so it only ever covers src/ source files.',
+  );
+
+  const extensions = patternMatch[1].split(",").sort();
+  assert.deepEqual(
+    extensions,
+    ["css", "ts", "tsx"],
+    "The lint-staged rule must match exactly TypeScript, TSX, and CSS sources under src/ — no more, no fewer extensions.",
   );
 
   const command =
