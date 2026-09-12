@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { playwrightConfigUrl, readText } from "./contract-fixtures.mjs";
+
+test("browser audits fail when their dedicated Vite port is occupied", async () => {
+  const playwrightConfig = await readText(playwrightConfigUrl);
+
+  assert.match(
+    playwrightConfig,
+    /command: "pnpm dev --host 127\.0\.0\.1 --port 4173 --strictPort"/,
+  );
+});
