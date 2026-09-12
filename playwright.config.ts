@@ -5,7 +5,7 @@ export default defineConfig({
   snapshotDir: "./docs/screenshots/pre-push",
   snapshotPathTemplate: "{snapshotDir}/{projectName}/{platform}/{arg}{ext}",
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
