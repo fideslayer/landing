@@ -53,6 +53,16 @@ test("production builds run the package-safety contract", async () => {
   );
 });
 
+test("format check covers the accessibility ESLint configuration", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.match(
+    manifest.scripts["format:check"],
+    /\beslint\.a11y\.config\.js\b/,
+    "The format check must include the accessibility ESLint configuration.",
+  );
+});
+
 test("pre-push hook aborts on the first failed validation", async () => {
   const hook = await readPrePushHook();
 
