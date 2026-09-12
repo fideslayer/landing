@@ -34,6 +34,16 @@ test("package manifest prevents npm publication", async () => {
   );
 });
 
+test("package manifest requires the documented Node.js baseline", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.equal(
+    manifest.engines?.node,
+    ">=20",
+    "The package manifest must reject Node.js versions older than the documented and CI-supported baseline.",
+  );
+});
+
 test("package manifest pins pnpm to an exact version", async () => {
   const manifest = await readPackageManifest();
 
