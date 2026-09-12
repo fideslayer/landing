@@ -79,6 +79,22 @@ test("pre-push hook runs the fast checks before the build and screenshots", asyn
   );
 });
 
+test("pre-push hook runs accessibility lint before formatting and validation", async () => {
+  const hook = await readPrePushHook();
+  const order = ["pnpm lint:a11y", "pnpm format:check", "pnpm validate"];
+  const positions = order.map((step) => {
+    const index = hook.indexOf(step);
+    assert.ok(index !== -1, `The pre-push hook must run "${step}".`);
+    return index;
+  });
+
+  assert.deepEqual(
+    positions.toSorted((a, b) => a - b),
+    positions,
+    "The pre-push hook must catch accessibility regressions before formatting and build validation run.",
+  );
+});
+
 test("browser audits fail when their dedicated Vite port is occupied", async () => {
   const playwrightConfig = await readPlaywrightConfig();
 
