@@ -19,6 +19,7 @@ pnpm dev
 Useful checks:
 
 ```bash
+pnpm lint
 pnpm lint:a11y
 pnpm format:check
 pnpm test:wcag
