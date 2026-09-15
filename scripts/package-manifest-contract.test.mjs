@@ -29,6 +29,17 @@ test("package manifest pins pnpm to an exact version", async () => {
   assert.match(manifest.packageManager, /^pnpm@\d+\.\d+\.\d+$/);
 });
 
+test("README documents the pinned pnpm version", async () => {
+  const [manifest, readme] = await Promise.all([
+    readPackageManifest(),
+    readText(readmeUrl),
+  ]);
+
+  const pnpmVersion = manifest.packageManager.replace("pnpm@", "");
+
+  assert.match(readme, new RegExp(`pnpm ${pnpmVersion}`));
+});
+
 test("production builds run the package-safety contract", async () => {
   const manifest = await readPackageManifest();
 
