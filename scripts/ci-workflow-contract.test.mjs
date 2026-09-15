@@ -15,3 +15,20 @@ test("CI runs the repository formatting check before validation", async () => {
     "Formatting must run before the build.",
   );
 });
+
+test("CI runs accessibility lint before formatting and the build", async () => {
+  const workflow = await readText(ciWorkflowUrl);
+  const accessibilityLintIndex = workflow.indexOf("- run: pnpm lint:a11y");
+  const formatCheckIndex = workflow.indexOf("- run: pnpm format:check");
+  const buildIndex = workflow.indexOf("- run: pnpm build");
+
+  assert.notEqual(accessibilityLintIndex, -1, "CI must run pnpm lint:a11y.");
+  assert.ok(
+    accessibilityLintIndex < formatCheckIndex,
+    "Accessibility lint must run before formatting.",
+  );
+  assert.ok(
+    accessibilityLintIndex < buildIndex,
+    "Accessibility lint must run before the build.",
+  );
+});
