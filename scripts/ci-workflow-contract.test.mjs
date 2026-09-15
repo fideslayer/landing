@@ -32,3 +32,20 @@ test("CI runs accessibility lint before formatting and the build", async () => {
     "Accessibility lint must run before the build.",
   );
 });
+
+test("CI verifies screenshot baselines after building the landing page", async () => {
+  const workflow = await readText(ciWorkflowUrl);
+  const buildIndex = workflow.indexOf("- run: pnpm build");
+  const screenshotCheckIndex = workflow.indexOf("- run: pnpm screenshots:test");
+
+  assert.notEqual(buildIndex, -1, "CI must run pnpm build.");
+  assert.notEqual(
+    screenshotCheckIndex,
+    -1,
+    "CI must run pnpm screenshots:test.",
+  );
+  assert.ok(
+    buildIndex < screenshotCheckIndex,
+    "Screenshot verification must run after the build.",
+  );
+});
