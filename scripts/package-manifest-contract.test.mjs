@@ -61,6 +61,12 @@ test("format check covers the package manifest", async () => {
   assert.match(manifest.scripts["format:check"], /\bpackage\.json\b/);
 });
 
+test("format check covers the checked-in agent safety configuration", async () => {
+  const manifest = await readPackageManifest();
+
+  assert.match(manifest.scripts["format:check"], /\.claude\/settings\.json/);
+});
+
 test("README useful checks are declared package scripts", async () => {
   const [manifest, readme] = await Promise.all([
     readPackageManifest(),
