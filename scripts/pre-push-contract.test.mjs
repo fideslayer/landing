@@ -30,6 +30,7 @@ test("pre-push hook runs the fast checks before the build and screenshots", asyn
 
   assertStepsRunInOrder(hook, [
     "pnpm format:check",
+    "pnpm test:wcag",
     "pnpm validate",
     "pnpm screenshots:test",
   ]);
