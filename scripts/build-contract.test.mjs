@@ -5,9 +5,15 @@ import { packageManifestUrl, readJson } from "./contract-fixtures.mjs";
 test("production builds typecheck before bundling", async () => {
   const manifest = await readJson(packageManifestUrl);
   const build = manifest.scripts.build;
+  const packageSafetyIndex = build.indexOf("pnpm test:package-safety");
   const typecheckIndex = build.indexOf("tsc -b");
   const bundleIndex = build.indexOf("vite build");
 
+  assert.notEqual(
+    packageSafetyIndex,
+    -1,
+    "The production build must run the package-safety contract suite.",
+  );
   assert.notEqual(
     typecheckIndex,
     -1,
@@ -17,6 +23,10 @@ test("production builds typecheck before bundling", async () => {
     bundleIndex,
     -1,
     "The production build must bundle the landing page.",
+  );
+  assert.ok(
+    packageSafetyIndex < typecheckIndex,
+    "The production build must run package-safety contracts before typechecking so configuration regressions fail before compilation.",
   );
   assert.ok(
     typecheckIndex < bundleIndex,
