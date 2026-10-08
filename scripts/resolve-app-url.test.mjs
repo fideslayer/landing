@@ -38,10 +38,10 @@ test("resolveAppUrl trims and returns a configured URL", () => {
 });
 
 test("resolveAppUrl falls back when mixed whitespace contains no URL", () => {
-  assert.equal(resolveAppUrl("\t\r\n \u00a0"), defaultAppUrl);
+  assert.equal(resolveAppUrl("\t\r\n \u00A0"), defaultAppUrl);
 });
 
 test("resolveAppUrl trims mixed whitespace without rewriting URL components", () => {
   const url = `${configuredAppUrl}/workspace/?next=%2Fflows#reports`;
-  assert.equal(resolveAppUrl(`\t\r\n ${url}\u00a0\n`), url);
+  assert.equal(resolveAppUrl(`\t\r\n ${url}\u00A0\n`), url);
 });
