@@ -3,6 +3,9 @@ import { expect, test } from "@playwright/test";
 test("landing page matches the committed visual contract", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });
+  await expect(
+    page.getByRole("heading", { name: "This page hit an unexpected error." }),
+  ).toHaveCount(0);
   await page.addStyleTag({
     content:
       "*, *::before, *::after { animation: none !important; transition: none !important; }",

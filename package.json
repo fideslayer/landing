@@ -1,21 +1,25 @@
 {
   "name": "fideslayer-landing",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "packageManager": "pnpm@10.6.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pnpm test:package-safety && tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format:check": "prettier --check index.html lint-staged.config.mjs README.md src tests",
+    "format:check": "prettier --check .claude/settings.json DEPLOYMENT.md eslint.a11y.config.js eslint.config.js index.html lint-staged.config.mjs package.json playwright.config.ts README.md scripts src tests tsconfig.json vite.config.ts",
     "lint:a11y": "eslint --config eslint.a11y.config.js src",
     "screenshots:test": "playwright test",
     "test:wcag": "playwright test tests",
     "screenshots:update": "playwright test --update-snapshots",
     "validate": "pnpm lint && pnpm build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:package-safety": "node --test \"scripts/*.test.mjs\""
   },
   "dependencies": {
     "react": "^18.3.1",

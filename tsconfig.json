@@ -7,6 +7,9 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "isolatedModules": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo"

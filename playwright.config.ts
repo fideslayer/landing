@@ -5,7 +5,7 @@ export default defineConfig({
   snapshotDir: "./docs/screenshots/pre-push",
   snapshotPathTemplate: "{snapshotDir}/{projectName}/{platform}/{arg}{ext}",
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
+  forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
@@ -13,9 +13,11 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "pnpm dev --host 127.0.0.1 --port 4173",
+    command: "pnpm dev --host 127.0.0.1 --port 4173 --strictPort",
+    env: { ...process.env, VITE_APP_URL: "\t" },
     url: "http://127.0.0.1:4173",
-    reuseExistingServer: !process.env.CI,
+    // Always start this checkout's Vite server so tests cannot target another worktree.
+    reuseExistingServer: false,
   },
   projects: [
     {

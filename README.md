@@ -6,13 +6,13 @@ This repository intentionally contains only the public landing page. The authent
 
 ## Local development
 
-Requirements: Node.js 20+ and pnpm 10.
+Requirements: Node.js 20+ and pnpm 10.6.3.
 
 The site imports brand assets from the [`fideslayer/assets`](https://github.com/fideslayer/assets) repository through the `assets/` git submodule, so initialize submodules before building:
 
 ```bash
 git submodule update --init
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -20,23 +20,26 @@ Useful checks:
 
 ```bash
 pnpm lint
-pnpm build
+pnpm lint:a11y
+pnpm format:check
+pnpm test:wcag
 pnpm validate
 pnpm screenshots:test
+pnpm test:package-safety
 ```
 
 ## Visual regression screenshots
 
-The landing page has committed Playwright screenshots for desktop and mobile under [`docs/screenshots/pre-push/`](./docs/screenshots/pre-push/). The pre-push hook runs lint, build, and screenshot verification. If a UI change is intentional, refresh the baselines and stage them with the UI change:
+The landing page has committed Playwright screenshots for desktop and mobile under [`docs/screenshots/pre-push/`](./docs/screenshots/pre-push/). The pre-push hook runs accessibility lint, formatting, the WCAG browser audit, lint/build validation, and screenshot verification. If a UI change is intentional, refresh the baselines and stage them with the UI change:
 
 ```bash
 pnpm screenshots:update
 # inspect the generated images, then stage them
 ```
 
-The pre-push hook uses `lint-staged --diff=HEAD^...HEAD` to regenerate screenshots for source/UI changes in the pushed commit before validating them. When a screenshot baseline is part of the pushed change, it validates that committed baseline without regenerating it again. A push is rejected when refreshed screenshots are left unstaged; stage intentional baseline changes and push again. CI runs the same screenshot contract on pull requests.
+The pre-push hook uses `lint-staged --diff=HEAD^...HEAD` to regenerate screenshots for source/UI changes in the pushed commit before validating them. When a screenshot baseline is part of the pushed change, it validates that committed baseline without regenerating it again. A push is rejected when refreshed screenshots are left unstaged; stage intentional baseline changes and push again. CI runs the WCAG audit and screenshot verification on pull requests. Screenshot regeneration and the staged-baseline guard run only in the pre-push hook.
 
-The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment.
+The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment. An unset, empty, or whitespace-only value also uses the production default.
 
 ## Deployment
 
