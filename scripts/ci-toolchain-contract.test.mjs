@@ -15,7 +15,7 @@ test("CI installs frozen dependencies with the manifest's Node and pnpm versions
   ]);
   const pnpmVersion = manifest.packageManager.replace("pnpm@", "");
   const nodeVersion = manifest.engines.node.replace(">=", "");
-  const pnpmSetupIndex = workflow.indexOf(`version: ${pnpmVersion}`);
+  const pnpmSetupIndex = workflow.indexOf(`npm install -g pnpm@${pnpmVersion}`);
   const nodeSetupIndex = workflow.indexOf(`node-version: ${nodeVersion}`);
   const frozenInstallIndex = workflow.indexOf(
     "- run: pnpm install --frozen-lockfile",
