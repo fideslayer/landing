@@ -14,3 +14,12 @@ test("format check covers root TypeScript and browser-test configuration", async
     assert.ok(formattedPaths.has(file));
   }
 });
+
+test("format check covers eslint tooling config and deployment docs", async () => {
+  const manifest = await readJson(packageManifestUrl);
+  const formattedPaths = new Set(manifest.scripts["format:check"].split(" "));
+
+  for (const file of ["eslint.config.js", "DEPLOYMENT.md"]) {
+    assert.ok(formattedPaths.has(file));
+  }
+});

@@ -53,3 +53,26 @@ test("every non-root node is linked to its declared parent exactly once", () => 
     );
   }
 });
+
+test("every node reaches the root through its declared parents", () => {
+  const parents = new Map(
+    productGraphData.nodes.map((node) => [node.id, node.parentId]),
+  );
+
+  for (const node of productGraphData.nodes.slice(1)) {
+    const visited = new Set();
+    let currentId = node.id;
+
+    while (currentId !== "product") {
+      assert.equal(
+        visited.has(currentId),
+        false,
+        `Parent cycle detected from ${node.id} at ${currentId}.`,
+      );
+      visited.add(currentId);
+      const parentId = parents.get(currentId);
+      assert.ok(parentId, `Missing parent for ${currentId}.`);
+      currentId = parentId;
+    }
+  }
+});
