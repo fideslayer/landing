@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 export const packageManifestUrl = new URL("../package.json", import.meta.url);
+export const readmeUrl = new URL("../README.md", import.meta.url);
 export const playwrightConfigUrl = new URL(
   "../playwright.config.ts",
   import.meta.url,
