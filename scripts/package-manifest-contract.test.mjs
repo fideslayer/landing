@@ -37,7 +37,7 @@ test("README documents the pinned pnpm version", async () => {
 
   const pnpmVersion = manifest.packageManager.replace("pnpm@", "");
 
-  assert.match(readme, new RegExp(`pnpm ${pnpmVersion}`));
+  assert.ok(readme.includes(`pnpm ${pnpmVersion}`));
 });
 
 test("production builds run the package-safety contract", async () => {
