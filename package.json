@@ -19,7 +19,7 @@
     "screenshots:update": "playwright test --update-snapshots",
     "validate": "pnpm lint && pnpm build",
     "prepare": "husky",
-    "test:package-safety": "node --test \"scripts/*.test.mjs\""
+    "test:package-safety": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
