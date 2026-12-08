@@ -17,8 +17,9 @@ jobs:
     name: Enforce per-file line limits
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: tupe12334/linecheck@main
-        with:
-          paths: .
-          version: 1.2.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # The org's Actions policy blocks third-party actions, so install linecheck from crates.io.
+      - name: Install linecheck
+        run: cargo install linecheck --version 1.2.0 --locked
+      - name: Run linecheck
+        run: linecheck .
