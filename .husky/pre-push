@@ -22,9 +22,12 @@ if [ -n "$src_changed" ] && [ -z "$changeset_added" ]; then
 fi
 
 printf '%s\n' 'Running lint-staged screenshot generation...'
+# Regeneration rules are in lint-staged.config.mjs.
 pnpm exec lint-staged --diff=HEAD^...HEAD
+# Verification runs on every push.
 pnpm screenshots:test
 
+# Unstaged or untracked baselines fail the push so that refreshed images are committed.
 if ! git diff --quiet -- docs/screenshots/pre-push; then
   printf '%s\n' "pre-push: screenshot baselines have unstaged changes." >&2
   printf '%s\n' "Stage the updated files under docs/screenshots/pre-push and push again." >&2
