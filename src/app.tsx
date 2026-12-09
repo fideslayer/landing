@@ -1,4 +1,4 @@
-import { APP_URL, DOCS_URL } from "./app-url";
+import { APP_URL, DOCS_URL, MCP_DOCS_URL } from "./app-url";
 import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
 import { Icon } from "./icon";
 import { SectionHead } from "./section-head";
@@ -184,7 +184,7 @@ function App() {
           <a className="text-link label" href={GITHUB_APP_URL}>
             GitHub App
           </a>
-          <a className="text-link label" href={MCP_URL}>
+          <a className="text-link label" href={MCP_DOCS_URL}>
             MCP
           </a>
         </nav>

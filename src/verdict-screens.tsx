@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./icon";
 import { SectionHead } from "./section-head";
 import arrowLeftIcon from "./icons/arrow-left.svg";
@@ -16,9 +16,29 @@ type ProofFigureProps = {
 };
 
 export function ProofFigure({ caption, children }: ProofFigureProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  // Scale the 1440px screen to the frame width, so it fills the frame at any size.
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) {
+      return;
+    }
+    const updateScale = () => {
+      const scale = frame.getBoundingClientRect().width / 1440;
+      frame.style.setProperty("--proof-scale", String(scale));
+    };
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(frame);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <figure className="proof">
-      <div className="proof-frame">
+      <div className="proof-frame" ref={frameRef}>
         <div className="proof-screen" aria-hidden="true">
           {children}
         </div>
