@@ -264,7 +264,7 @@ button:focus-visible {
   left: 0;
   width: 1440px;
   height: 900px;
-  transform: scale(0.45);
+  transform: scale(var(--proof-scale, 0.45));
   transform-origin: top left;
 }
 
@@ -523,10 +523,6 @@ button:focus-visible {
 
   .footer {
     margin: 0 20px;
-  }
-
-  .proof-screen {
-    transform: scale(0.2264);
   }
 
   .tool-row {

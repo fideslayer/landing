@@ -14,3 +14,15 @@ test("landing page falls back to the default app destination for whitespace conf
   });
   await expect(appCtas).toHaveCount(2);
 });
+
+test("footer MCP link opens the MCP docs page, not the raw endpoint", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const mcpLink = page.locator("footer a", { hasText: "MCP" });
+  await expect(mcpLink).toHaveAttribute(
+    "href",
+    "https://docs.fideslayer.com/connect-your-agent/",
+  );
+});
