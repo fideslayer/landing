@@ -12,6 +12,15 @@ pnpm test:wcag
 
 pnpm validate
 
+printf '%s\n' 'Running changeset check...'
+src_changed="$(git diff --name-only origin/main...HEAD -- ':!.changeset/**' ':!.github/**')"
+changeset_added="$(git diff --name-only --diff-filter=A origin/main...HEAD -- '.changeset/*.md' ':!.changeset/README.md')"
+if [ -n "$src_changed" ] && [ -z "$changeset_added" ]; then
+  printf '%s\n' 'pre-push: source files changed but no .changeset/*.md file was added.' >&2
+  printf '%s\n' 'Run `pnpm changeset add` (or `pnpm changeset add --empty` if no release note is needed).' >&2
+  exit 1
+fi
+
 printf '%s\n' 'Running lint-staged screenshot generation...'
 # Regeneration rules are in lint-staged.config.mjs.
 pnpm exec lint-staged --diff=HEAD^...HEAD
