@@ -37,7 +37,7 @@ pnpm screenshots:update
 # inspect the generated images, then stage them
 ```
 
-The pre-push hook uses `lint-staged --diff=HEAD^...HEAD` to regenerate screenshots when the latest commit changes files matching `src/**/*.{ts,tsx,css}`, even if that commit also includes screenshot baselines. Changes only to screenshot baselines do not trigger regeneration. Screenshot verification runs in either case. A push is rejected when refreshed screenshots are left unstaged; stage intentional baseline changes and push again. CI runs the WCAG audit and screenshot verification on pull requests. Screenshot regeneration and the staged-baseline guard run only in the pre-push hook.
+Before each push, the pre-push hook regenerates the screenshots when your change needs it, then checks them. If the push stops because screenshot baselines changed, inspect the images under `docs/screenshots/pre-push/`, stage them, and push again. CI runs the WCAG audit and the screenshot check on pull requests.
 
 The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment. An unset, empty, or whitespace-only value also uses the production default.
 
