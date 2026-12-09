@@ -600,6 +600,7 @@ button:focus-visible {
   display: block;
   width: clamp(0px, 27.8vw, 400px);
   margin: 0 min(50px, 3.5vw) 0 max(-50px, -3.5vw);
+  transform: translateY(-5vw);
   pointer-events: none;
 }
 
