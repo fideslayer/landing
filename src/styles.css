@@ -66,11 +66,14 @@ nav {
   pointer-events: auto;
 }
 
+/* The Small mark: the regular mark's thin stroke fades at header size. */
 .brand-mark {
   display: block;
   width: 34px;
   height: 34px;
-  object-fit: cover;
+  background-color: currentColor;
+  mask: url("../assets/logos/fideslayer-mark-small-currentcolor.svg") center /
+    contain no-repeat;
 }
 
 nav {
