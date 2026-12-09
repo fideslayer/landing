@@ -1,10 +1,10 @@
 import { APP_URL, DOCS_URL, MCP_DOCS_URL } from "./app-url";
 import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
 import { Icon } from "./icon";
+import { Masthead } from "./masthead";
 import { SectionHead } from "./section-head";
 import { GoScreen, NoGoScreen, ProofFigure } from "./verdict-screens";
 import arrowRightIcon from "./icons/arrow-right.svg";
-import logoIcon from "./icons/logo-small.svg";
 import logoMarkIcon from "./icons/logo-mark-32.svg";
 
 const GITHUB_APP_URL = "https://github.com/apps/fideslayer";
@@ -29,16 +29,9 @@ const TOOLS = [
 function App() {
   return (
     <div className="page">
-      <header className="masthead">
-        <div className="masthead-row">
-          <a className="brand" href="#top">
-            <Icon src={logoIcon} width={24} height={24} />
-            <span className="label">FidesLayer</span>
-          </a>
-          <span className="label muted">Agentic trust layer</span>
-          <CopyAgentPrompt />
-        </div>
-      </header>
+      <Masthead brandHref="#top" tagline="Agentic trust layer">
+        <CopyAgentPrompt />
+      </Masthead>
 
       <main id="top">
         <section className="section" aria-labelledby="hero-title">

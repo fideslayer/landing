@@ -1,51 +1,50 @@
-import {
-  ErrorBoundary as ReactErrorBoundary,
-  type FallbackProps,
-} from "react-error-boundary";
+import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
 import type { ReactNode } from "react";
+import honeycombDark from "../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg";
+import honeycombLight from "../assets/illustrations/fideslayer-broken-honeycomb.svg";
+import { Icon } from "./icon";
+import { Masthead } from "./masthead";
+import arrowRightIcon from "./icons/arrow-right.svg";
 
 type ErrorBoundaryProperties = {
   children: ReactNode;
 };
 
-function ErrorFallback({ resetErrorBoundary }: FallbackProps) {
+function ErrorFallback() {
   return (
-    <main
-      className="error-boundary"
-      role="alert"
-      aria-labelledby="error-boundary-title"
-    >
-      <div className="error-boundary-card">
-        <span className="brand-mark" aria-hidden="true" />
-        <p className="eyebrow">FidesLayer</p>
-        <h1 id="error-boundary-title">This page hit an unexpected error.</h1>
-        <p>
-          The page could not load correctly. Refresh to try again, or return to
-          the top of the site.
-        </p>
-        <div className="hero-actions">
-          <button
-            className="button primary"
-            type="button"
-            onClick={() => {
-              globalThis.location.reload();
-            }}
-          >
-            Refresh page
-          </button>
-          <button
-            className="button secondary"
-            type="button"
-            onClick={resetErrorBoundary}
-          >
-            Try again
-          </button>
-          <a className="button secondary" href="#top">
-            Return to top
-          </a>
+    <div className="error-page">
+      <Masthead brandHref="/" tagline="Release gate" />
+      <main
+        className="error-body"
+        role="alert"
+        aria-labelledby="error-boundary-title"
+      >
+        <div className="error-text">
+          <h1 id="error-boundary-title" className="error-title">
+            Something broke.
+          </h1>
+          <p className="error-lead">
+            Reload the page. If it fails again, try later.
+          </p>
+          <div>
+            <button
+              className="button error-button"
+              type="button"
+              onClick={() => {
+                globalThis.location.reload();
+              }}
+            >
+              <span className="label">Reload page</span>
+              <Icon src={arrowRightIcon} width={24} height={24} />
+            </button>
+          </div>
         </div>
-      </div>
-    </main>
+        <picture className="error-art">
+          <source media="(prefers-color-scheme: dark)" srcSet={honeycombDark} />
+          <img src={honeycombLight} alt="" width={400} height={400} />
+        </picture>
+      </main>
+    </div>
   );
 }
 
