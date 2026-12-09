@@ -1,11 +1,11 @@
-type IconProps = {
+type IconProperties = {
   src: string;
   width: number;
   height: number;
 };
 
 // Icons are CSS masks, so they take the current text color (ink or paper).
-export function Icon({ src, width, height }: IconProps) {
+export function Icon({ src, width, height }: IconProperties) {
   const mask = `url("${src}")`;
   return (
     <span

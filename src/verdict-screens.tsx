@@ -7,20 +7,19 @@ import copyIcon from "./icons/copy.svg";
 import logoIcon from "./icons/logo-small.svg";
 import playIcon from "./icons/play.svg";
 
-// Decorative app screens. They are drawn at 1440x900 and scaled down by CSS,
-// so they hold no interactive controls and are hidden from assistive tech.
+// Decorative app screens. They are drawn at 1440x900 and scaled down by CSS, so they hold no interactive controls and are hidden from assistive tech.
 
-type ProofFigureProps = {
+type ProofFigureProperties = {
   caption: string;
   children: ReactNode;
 };
 
-export function ProofFigure({ caption, children }: ProofFigureProps) {
-  const frameRef = useRef<HTMLDivElement>(null);
+export function ProofFigure({ caption, children }: ProofFigureProperties) {
+  const frameReference = useRef<HTMLDivElement>(null);
 
   // Scale the 1440px screen to the frame width, so it fills the frame at any size.
   useLayoutEffect(() => {
-    const frame = frameRef.current;
+    const frame = frameReference.current;
     if (!frame) {
       return;
     }
@@ -38,7 +37,7 @@ export function ProofFigure({ caption, children }: ProofFigureProps) {
 
   return (
     <figure className="proof">
-      <div className="proof-frame" ref={frameRef}>
+      <div className="proof-frame" ref={frameReference}>
         <div className="proof-screen" aria-hidden="true">
           {children}
         </div>
