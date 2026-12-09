@@ -517,6 +517,10 @@ button:focus-visible {
     padding: 0 20px;
   }
 
+  .copy-control {
+    display: none;
+  }
+
   .masthead-row .muted {
     display: none;
   }
