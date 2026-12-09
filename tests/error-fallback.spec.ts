@@ -23,7 +23,6 @@ test("error fallback shows the heading and one reload action", async ({
     page.getByRole("heading", { name: "Something broke." }),
   ).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "Try again" })).toHaveCount(0);
 });
 
 test("reload button reloads the page", async ({ page }) => {

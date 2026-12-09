@@ -1,7 +1,4 @@
-import {
-  ErrorBoundary as ReactErrorBoundary,
-  type FallbackProps,
-} from "react-error-boundary";
+import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
 import type { ReactNode } from "react";
 import honeycombDark from "../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg";
 import honeycombLight from "../assets/illustrations/fideslayer-broken-honeycomb.svg";
@@ -13,11 +10,10 @@ type ErrorBoundaryProperties = {
   children: ReactNode;
 };
 
-// FallbackProps is unused: the one action reloads the whole page.
-function ErrorFallback(_properties: FallbackProps) {
+function ErrorFallback() {
   return (
     <div className="error-page">
-      <Masthead tagline="Release gate" />
+      <Masthead brandHref="/" tagline="Release gate" />
       <main
         className="error-body"
         role="alert"

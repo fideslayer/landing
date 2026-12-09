@@ -29,7 +29,7 @@ const TOOLS = [
 function App() {
   return (
     <div className="page">
-      <Masthead tagline="Agentic trust layer">
+      <Masthead brandHref="#top" tagline="Agentic trust layer">
         <CopyAgentPrompt />
       </Masthead>
 
