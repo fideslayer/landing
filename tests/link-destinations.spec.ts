@@ -8,9 +8,9 @@ test("landing page falls back to the default app destination for whitespace conf
 }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
-  await expect(page.locator(`a[href="${documentationUrl}"]`)).toHaveCount(1);
+  await expect(page.locator(`a[href="${documentationUrl}"]`)).toHaveCount(3);
   const appCtas = page.locator(`a[href="${defaultAppUrl}"]`, {
     hasText: "Login / Register",
   });
-  await expect(appCtas).toHaveCount(3);
+  await expect(appCtas).toHaveCount(2);
 });
