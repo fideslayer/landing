@@ -2,8 +2,9 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./app";
 import { ErrorBoundary } from "./error-boundary";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource/dm-mono/latin-400.css";
 import "./styles.css";
-import "./responsive.css";
 
 const rootElement = document.querySelector("#root");
 
