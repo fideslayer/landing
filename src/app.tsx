@@ -179,23 +179,23 @@ function App() {
               Read the docs
             </a>
           </div>
+          <div className="spacer" />
+          <footer className="footer">
+            <Icon src={logoMarkIcon} width={32} height={32} />
+            <nav className="footer-links" aria-label="Footer">
+              <a className="text-link label" href={DOCS_URL}>
+                Docs
+              </a>
+              <a className="text-link label" href={GITHUB_APP_URL}>
+                GitHub App
+              </a>
+              <a className="text-link label" href={MCP_DOCS_URL}>
+                MCP
+              </a>
+            </nav>
+          </footer>
         </section>
       </main>
-
-      <footer className="footer">
-        <Icon src={logoMarkIcon} width={32} height={32} />
-        <nav className="footer-links" aria-label="Footer">
-          <a className="text-link label" href={DOCS_URL}>
-            Docs
-          </a>
-          <a className="text-link label" href={GITHUB_APP_URL}>
-            GitHub App
-          </a>
-          <a className="text-link label" href={MCP_DOCS_URL}>
-            MCP
-          </a>
-        </nav>
-      </footer>
     </div>
   );
 }

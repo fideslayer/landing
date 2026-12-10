@@ -473,6 +473,10 @@ button:focus-visible {
 }
 
 /* Footer */
+.section .footer {
+  margin: 0;
+}
+
 .footer {
   display: flex;
   align-items: center;
