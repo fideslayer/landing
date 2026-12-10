@@ -35,12 +35,11 @@ const TOOLS = [
 function App() {
   return (
     <div className="page">
-      <Masthead brandHref="#top" tagline="Agentic trust layer">
-        <CopyAgentPrompt />
-      </Masthead>
-
       <main id="top">
         <section className="section" aria-labelledby="hero-title">
+          <Masthead brandHref="#top" tagline="Agentic trust layer">
+            <CopyAgentPrompt />
+          </Masthead>
           <SectionHead number="01" name="PR GATE" />
           <div className="hero-grid">
             <div className="stack">

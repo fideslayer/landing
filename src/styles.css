@@ -847,3 +847,12 @@ button:focus-visible {
   text-transform: uppercase;
   text-decoration: underline;
 }
+
+/* The hero masthead sits inside the first 900px section, as in the frame. */
+.section .masthead {
+  padding: 0;
+}
+
+.section .masthead-row {
+  padding: 0 0 24px;
+}
