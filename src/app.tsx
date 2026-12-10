@@ -3,7 +3,13 @@ import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
 import { Icon } from "./icon";
 import { Masthead } from "./masthead";
 import { SectionHead } from "./section-head";
-import { GoScreen, NoGoScreen, ProofFigure } from "./verdict-screens";
+import {
+  GoScreen,
+  NoGoScreen,
+  NotApplicableScreen,
+  ProofFigure,
+  RunningNowScreen,
+} from "./verdict-screens";
 import arrowRightIcon from "./icons/arrow-right.svg";
 import logoMarkIcon from "./icons/logo-mark-32.svg";
 
@@ -111,10 +117,18 @@ function App() {
           <div className="spacer" />
           <div className="proof-pair">
             <ProofFigure caption="GO. Every Flow passed. Merge.">
-              <GoScreen />
+              <GoScreen promptPreview />
             </ProofFigure>
             <ProofFigure caption="NO-GO. See what failed, with a bug-summary video from the run evidence.">
               <NoGoScreen />
+            </ProofFigure>
+          </div>
+          <div className="proof-pair">
+            <ProofFigure caption="NOT APPLICABLE. The reason is shown in full, with who recorded it.">
+              <NotApplicableScreen />
+            </ProofFigure>
+            <ProofFigure caption="RUNNING NOW. Live steps, evidence and the agent log while a run is in progress.">
+              <RunningNowScreen />
             </ProofFigure>
           </div>
           <p className="body">When Flows disagree, the worst verdict wins.</p>
