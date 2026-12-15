@@ -38,7 +38,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
         [
           "To run the service: sign you in, keep your workspace, run Flows, post the validation check on your pull requests, answer your assistant questions, and serve MCP clients. The legal basis is our contract with you (GDPR Article 6(1)(b)).",
           "To keep the service secure and working: logs, traces, abuse prevention and debugging. The legal basis is our legitimate interest (Article 6(1)(f)).",
-          "To understand and improve the product: usage analytics and session recordings. The legal basis is our legitimate interest (Article 6(1)(f)). You can opt out with a browser signal, as described under Analytics and cookies, or by writing to us.",
+          "To understand and improve the product: usage analytics and session recordings. The legal basis is our legitimate interest (Article 6(1)(f)). You can opt out of app analytics with a browser signal, as described under Analytics and cookies, or by writing to us.",
           "To follow the law and answer legal requests. The legal basis is a legal obligation (Article 6(1)(c)).",
           "To answer your messages to us. The legal basis is our legitimate interest (Article 6(1)(f)) or your contract.",
         ],
@@ -65,7 +65,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
       title: "AI agent run data",
       blocks: [
         "An AI agent that you connect, or the FidesLayer runner, executes Flows and submits results. We store the Runs, reports and evidence that come back. They stay in your workspace and only members with access can see them.",
-        "The FidesLayer assistant uses a large language model. Your messages, and the tool results the assistant needs to answer, go to the model provider, OpenAI, to produce each answer. The assistant stores your threads and messages in our database, so you can come back to them. You can delete a thread in the app.",
+        "The FidesLayer assistant uses a large language model. Your messages, and the tool results the assistant needs to answer, go to the model provider, OpenAI, to produce each answer. The assistant stores your threads and messages in our database, so you can come back to them. You can ask us to delete a thread.",
         "When you connect an MCP client, the gateway checks your access token and passes your requests to the right FidesLayer service. The gateway keeps no session of its own. In its sign-in flow, it holds an authorization request in memory for up to ten minutes while you approve it.",
       ],
     },
@@ -111,7 +111,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
         [
           "Sign-in codes: valid for five minutes.",
           "MCP authorization requests: held in memory for up to ten minutes.",
-          "Assistant threads: until you delete the thread. Deleting a thread also removes its saved state.",
+          "Assistant threads: until you ask us to delete them. Deleting a thread also removes its saved state.",
           "Runs and Systems: when you delete one in the app, we mark it deleted and stop showing it. We remove it completely if you ask us to.",
           "Account, workspace and content data: while your account or workspace exists. After that, we delete or anonymize it unless the law requires us to keep it.",
           "Analytics, logs and traces: as long as needed for the purposes above, then deleted.",
