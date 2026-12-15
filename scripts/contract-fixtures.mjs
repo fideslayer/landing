@@ -6,7 +6,6 @@ export const playwrightConfigUrl = new URL(
   "../playwright.config.ts",
   import.meta.url,
 );
-export const prePushHookUrl = new URL("../.husky/pre-push", import.meta.url);
 
 export async function readText(url) {
   // The URLs are module-local constants, not caller-controlled input.
