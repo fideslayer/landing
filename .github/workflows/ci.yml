@@ -39,12 +39,35 @@ jobs:
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
       - run: pnpm screenshots:test
+      # The test run writes a missing baseline: reject new or changed images.
+      - name: Require committed screenshot baselines
+        run: test -z "$(git status --porcelain -- docs/screenshots)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: landing-dist-${{ github.sha }}
           path: dist
           if-no-files-found: error
           retention-days: 7
+
+  changeset:
+    name: Require a changeset
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Require a changeset for source changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          base="origin/$BASE_REF"
+          src_changed="$(git diff --name-only "$base"...HEAD -- ':!.changeset/**' ':!.github/**')"
+          changeset_added="$(git diff --name-only --diff-filter=A "$base"...HEAD -- '.changeset/*.md' ':!.changeset/README.md')"
+          if [ -n "$src_changed" ] && [ -z "$changeset_added" ]; then
+            echo '::error::Source files changed but no .changeset/*.md file was added. Run `pnpm changeset add` (or `pnpm changeset add --empty` if no release note is needed).'
+            exit 1
+          fi
 
   deploy:
     name: Deploy production artifact

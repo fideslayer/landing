@@ -30,14 +30,14 @@ pnpm test:package-safety
 
 ## Visual regression screenshots
 
-The landing page has committed Playwright screenshots for desktop and mobile under [`docs/screenshots/pre-push/`](./docs/screenshots/pre-push/). The pre-push hook runs accessibility lint, formatting, the WCAG browser audit, lint/build validation, and screenshot verification. If a UI change is intentional, refresh the baselines and stage them with the UI change:
+The landing page has committed Playwright screenshots for desktop and mobile under [`docs/screenshots/pre-push/`](./docs/screenshots/pre-push/). CI runs accessibility lint, formatting, the WCAG browser audit, lint/build validation, and screenshot verification on every pull request. If a UI change is intentional, refresh the baselines and stage them with the UI change:
 
 ```bash
 pnpm screenshots:update
 # inspect the generated images, then stage them
 ```
 
-Before each push, the pre-push hook regenerates the screenshots when your change needs it, then checks them. If the push stops because screenshot baselines changed, inspect the images under `docs/screenshots/pre-push/`, stage them, and push again. CI runs the WCAG audit and the screenshot check on pull requests.
+CI runs the WCAG audit and the screenshot check on pull requests and rejects new or changed baselines that are not committed. Inspect the images under `docs/screenshots/pre-push/` and commit them with the UI change.
 
 The public app destination is configured through `VITE_APP_URL`. Production defaults to `https://app.fideslayer.com`; set the variable to an environment-specific host such as `https://app.staging.fideslayer.com` for another deployment environment. An unset, empty, or whitespace-only value also uses the production default.
 
