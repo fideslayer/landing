@@ -66,7 +66,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
       blocks: [
         "An AI agent that you connect, or the FidesLayer runner, executes Flows and submits results. We store the Runs, reports and evidence that come back. They stay in your workspace and only members with access can see them.",
         "The FidesLayer assistant uses a large language model. Your messages, and the tool results the assistant needs to answer, go to the model provider, OpenAI, to produce each answer. The assistant stores your threads and messages in our database, so you can come back to them. You can delete a thread in the app.",
-        "When you connect an MCP client, the gateway checks your access token and passes your requests to the right FidesLayer service. The gateway keeps no session of its own. It holds an authorization request in memory for up to ten minutes while you approve it.",
+        "When you connect an MCP client, the gateway checks your access token and passes your requests to the right FidesLayer service. The gateway keeps no session of its own. In its sign-in flow, it holds an authorization request in memory for up to ten minutes while you approve it.",
       ],
     },
     {
@@ -76,7 +76,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
         "The app does not start tracking if your browser sends Do Not Track or Global Privacy Control. This is the way to opt out of app analytics without writing to us.",
         "When you call an MCP tool, the gateway sends one event to PostHog with your user ID, the tool name, whether the call worked, how long it took, and whether you can write. It does not send arguments or results. A server cannot see browser signals, so this event does not depend on Do Not Track or Global Privacy Control.",
         "The fideslayer.com home page loads a Hotjar script for site analytics. Hotjar can set cookies and use local storage in your browser. Our code does not check Do Not Track or Global Privacy Control before it loads Hotjar. This privacy page and the terms page do not load it.",
-        "The app stores these items in your browser: Auth0 session tokens, your theme and language, cached Flows, Runs, Systems and environment prompts, your last assistant thread, and a developer-mode switch. PostHog sets its own cookie and local storage entries. The MCP gateway sets one short-lived cookie, valid for ten minutes, while you approve a connection.",
+        "The app stores these items in your browser: Auth0 session tokens, your theme and language, cached Flows, Runs, Systems and environment prompts, your last assistant thread, and a developer-mode switch. PostHog sets its own cookie and local storage entries. The MCP gateway can set one short-lived cookie, valid for ten minutes, while you approve a connection.",
       ],
     },
     {
