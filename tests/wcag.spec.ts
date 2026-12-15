@@ -10,10 +10,4 @@ test("landing page has no WCAG A/AA violations", async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
-for (const path of ["/privacy/", "/terms/"]) {
-  test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
-    await page.goto(path, { waitUntil: "networkidle" });
-    const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
-    expect(results.violations).toEqual([]);
-  });
-}
+// /privacy/ and /terms/ are unpublished until the legal facts exist; restore their WCAG checks with the pages.

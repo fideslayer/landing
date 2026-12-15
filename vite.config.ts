@@ -10,8 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: page("./index.html"),
-        privacy: page("./privacy/index.html"),
-        terms: page("./terms/index.html"),
+        // privacy/ and terms/ are not built until the legal facts exist (src/legal/ is kept).
       },
     },
   },
