@@ -7,41 +7,26 @@ import { ErrorBoundary } from "../error-boundary";
 import { Icon } from "../icon";
 import logoMarkIcon from "../icons/logo-mark-32.svg";
 import { Masthead } from "../masthead";
-
-type LegalPageContent = {
-  title: string;
-  sections: readonly string[];
-};
-
-// Placeholder copy from the approved Figma frames (224:657). Real text waits on legal review.
-const BODY_PLACEHOLDER = "PLACEHOLDER — legal text needed";
+import { LAST_UPDATED } from "./legal-details";
+import type { LegalBlock, LegalPageContent } from "./legal-types";
+import { PRIVACY_CONTENT } from "./privacy-content";
+import { TERMS_CONTENT } from "./terms-content";
 
 const LEGAL_PAGES: Record<string, LegalPageContent> = {
-  privacy: {
-    title: "Privacy policy",
-    sections: [
-      "Data we collect",
-      "Sign-in via Auth0",
-      "GitHub App data",
-      "AI agent run data",
-      "Retention",
-      "Your rights",
-      "Contact",
-    ],
-  },
-  terms: {
-    title: "Terms of service",
-    sections: [
-      "Acceptance",
-      "Accounts and sign-in",
-      "Acceptable use",
-      "AI agent runs",
-      "Fees",
-      "Termination",
-      "Contact",
-    ],
-  },
+  privacy: PRIVACY_CONTENT,
+  terms: TERMS_CONTENT,
 };
+
+function LegalBlockView({ block }: { block: LegalBlock }) {
+  if (typeof block === "string") return <p className="body">{block}</p>;
+  return (
+    <ul className="body legal-list">
+      {block.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
 function LegalPage({ content }: { content: LegalPageContent }) {
   return (
@@ -54,10 +39,10 @@ function LegalPage({ content }: { content: LegalPageContent }) {
           <h1 id="legal-title" className="figure">
             {content.title}
           </h1>
-          <p className="body muted">Effective date: TBD. {BODY_PLACEHOLDER}.</p>
+          <p className="body muted">Last updated: {LAST_UPDATED}</p>
         </div>
         <ol className="legal-sections">
-          {content.sections.map((title, index) => (
+          {content.sections.map(({ title, blocks }, index) => (
             <li className="legal-section" key={title}>
               <h2 className="subtitle">
                 <span className="label muted">
@@ -65,7 +50,9 @@ function LegalPage({ content }: { content: LegalPageContent }) {
                 </span>{" "}
                 {title}
               </h2>
-              <p className="body">{BODY_PLACEHOLDER}</p>
+              {blocks.map((block) => (
+                <LegalBlockView key={String(block)} block={block} />
+              ))}
             </li>
           ))}
         </ol>
