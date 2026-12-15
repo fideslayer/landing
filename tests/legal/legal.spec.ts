@@ -1,13 +1,22 @@
 import { expect, test } from "@playwright/test";
+import {
+  CONTACT_EMAIL,
+  COURTS,
+  GOVERNING_LAW,
+  LAST_UPDATED,
+  LEGAL_ENTITY,
+  LIABILITY_CAP,
+  POSTAL_ADDRESS,
+} from "../../src/legal/legal-details";
 
 // Facts that no repository states yet; each shows as a bracketed field until the owner supplies it.
 const MISSING_FIELDS = [
-  "[legal entity name]",
-  "[postal address]",
-  "[contact email address]",
-  "[governing law]",
-  "[courts and venue]",
-  "[liability cap]",
+  LEGAL_ENTITY,
+  POSTAL_ADDRESS,
+  CONTACT_EMAIL,
+  GOVERNING_LAW,
+  COURTS,
+  LIABILITY_CAP,
 ];
 
 const PAGES = [
@@ -35,7 +44,7 @@ for (const { path, title, sections, otherLink } of PAGES) {
       page.getByRole("heading", { level: 1, name: title }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(sections);
-    await expect(page.getByText("Last updated: 2026-12-15")).toBeVisible();
+    await expect(page.getByText(`Last updated: ${LAST_UPDATED}`)).toBeVisible();
     await expect(
       page.locator("footer a", { hasText: otherLink.name }),
     ).toHaveAttribute("href", otherLink.href);

@@ -38,7 +38,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
         [
           "To run the service: sign you in, keep your workspace, run Flows, post the validation check on your pull requests, answer your assistant questions, and serve MCP clients. The legal basis is our contract with you (GDPR Article 6(1)(b)).",
           "To keep the service secure and working: logs, traces, abuse prevention and debugging. The legal basis is our legitimate interest (Article 6(1)(f)).",
-          "To understand and improve the product: usage analytics and session recordings. The legal basis is our legitimate interest (Article 6(1)(f)). You can opt out as described below.",
+          "To understand and improve the product: usage analytics and session recordings. The legal basis is our legitimate interest (Article 6(1)(f)). You can opt out with a browser signal, as described under Analytics and cookies, or by writing to us.",
           "To follow the law and answer legal requests. The legal basis is a legal obligation (Article 6(1)(c)).",
           "To answer your messages to us. The legal basis is our legitimate interest (Article 6(1)(f)) or your contract.",
         ],
@@ -73,7 +73,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
       title: "Analytics and cookies",
       blocks: [
         "The FidesLayer app uses PostHog, hosted in the EU. It records page views, clicks and session recordings. The app masks all text and all input fields in recordings and in click data. It removes query strings and fragments from the URLs it sends. It links usage to your Auth0 user ID and your email address, so we can tell who is using the product.",
-        "The app does not start tracking if your browser sends Do Not Track or Global Privacy Control. This is how you opt out of app analytics.",
+        "The app does not start tracking if your browser sends Do Not Track or Global Privacy Control. This is the way to opt out of app analytics without writing to us.",
         "When you call an MCP tool, the gateway sends one event to PostHog with your user ID, the tool name, whether the call worked, how long it took, and whether you can write. It does not send arguments or results. A server cannot see browser signals, so this event does not depend on Do Not Track or Global Privacy Control.",
         "The fideslayer.com home page loads a Hotjar script for site analytics. Hotjar can set cookies and use local storage in your browser. Our code does not check Do Not Track or Global Privacy Control before it loads Hotjar. This privacy page and the terms page do not load it.",
         "The app stores these items in your browser: Auth0 session tokens, your theme and language, cached Flows, Runs, Systems and environment prompts, your last assistant thread, and a developer-mode switch. PostHog sets its own cookie and local storage entries. The MCP gateway sets one short-lived cookie, valid for ten minutes, while you approve a connection.",
@@ -121,7 +121,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
     {
       title: "Your rights",
       blocks: [
-        "You have the right to access your data, correct it, delete it, restrict its use, receive it in a portable format, and object to our use of it. Where we rely on your consent, you can withdraw it at any time.",
+        "You have the right to access your data, correct it, delete it, restrict its use, receive it in a portable format, and object to our use of it.",
         `To use a right, write to ${CONTACT_EMAIL}. We answer within one month. We may ask you to prove who you are.`,
         "You can also complain to your local data protection authority.",
       ],

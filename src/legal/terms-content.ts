@@ -15,7 +15,7 @@ export const TERMS_CONTENT: LegalPageContent = {
       blocks: [
         `These terms are an agreement between you and ${LEGAL_ENTITY} ("FidesLayer", "we", "us"). They apply when you use fideslayer.com, the FidesLayer app, the FidesLayer GitHub App or the FidesLayer MCP server. Together we call these "the service".`,
         "If you use the service for a company or team, you confirm that you can accept these terms for it. If you do not accept the terms, do not use the service.",
-        "Our privacy policy explains how we handle personal data. It is part of these terms.",
+        "Our privacy policy explains how we handle personal data.",
       ],
     },
     {
@@ -51,7 +51,7 @@ export const TERMS_CONTENT: LegalPageContent = {
       title: "Your content",
       blocks: [
         "Your content is what you or your agent put into the service. This includes Systems, Flows, prompts, Runs, reports and evidence. You keep all rights in your content.",
-        "You give us a worldwide, non-exclusive license to host, store, copy, process and display your content. We use this license only to run and secure the service for you, and to improve it. It includes the right to pass your content to the providers named in the privacy policy, such as the model provider behind the assistant.",
+        "You give us a worldwide, non-exclusive license to host, store, copy, process and display your content. We use this license only to run and secure the service for you. It includes the right to pass your content to the providers named in the privacy policy, such as the model provider behind the assistant.",
         "You are responsible for your content. You confirm that you have the rights and permissions to submit it.",
       ],
     },
