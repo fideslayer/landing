@@ -39,7 +39,7 @@ jobs:
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
       - run: pnpm screenshots:test
-      # A missing baseline is created, not failed, by the test run: reject new or changed images.
+      # The test run writes a missing baseline: reject new or changed images.
       - name: Require committed screenshot baselines
         run: test -z "$(git status --porcelain -- docs/screenshots)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -58,8 +58,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Require a changeset for source changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          base="origin/${{ github.base_ref }}"
+          base="origin/$BASE_REF"
           src_changed="$(git diff --name-only "$base"...HEAD -- ':!.changeset/**' ':!.github/**')"
           changeset_added="$(git diff --name-only --diff-filter=A "$base"...HEAD -- '.changeset/*.md' ':!.changeset/README.md')"
           if [ -n "$src_changed" ] && [ -z "$changeset_added" ]; then
