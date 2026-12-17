@@ -23,7 +23,7 @@ export const QA: Competitor[] = [
       },
       {
         title: "A merge gate on the report",
-        text: "The required check FidesLayer / validation blocks merge until your agent's report passes (planned).",
+        text: "The required check FidesLayer / validation blocks merge until your agent's report passes.",
       },
     ],
     rows: [
@@ -81,7 +81,7 @@ export const QA: Competitor[] = [
       },
       {
         title: "One report per PR",
-        text: "Each PR gets a report with evidence. A required check blocks merge until it passes (planned).",
+        text: "Each PR gets a report with evidence. A required check blocks merge until it passes.",
       },
     ],
     rows: [
@@ -143,7 +143,7 @@ export const QA: Competitor[] = [
       },
       {
         title: "Built around the PR",
-        text: "Each PR gets one report with evidence. The check blocks merge until it passes (planned).",
+        text: "Each PR gets one report with evidence. The check blocks merge until it passes.",
       },
     ],
     rows: [
@@ -205,7 +205,7 @@ export const QA: Competitor[] = [
       },
       {
         title: "Proof on the PR",
-        text: "Each report has evidence. A required check blocks merge until it passes (planned).",
+        text: "Each report has evidence. A required check blocks merge until it passes.",
       },
     ],
     rows: [

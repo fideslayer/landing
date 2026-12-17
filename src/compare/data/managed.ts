@@ -74,7 +74,7 @@ export const MANAGED: Competitor[] = [
       },
       {
         title: "One verdict on the PR",
-        text: "A required check blocks merge until the report passes, and the verdict is posted on the PR (both planned).",
+        text: "A required check blocks merge until the report passes. The verdict is posted on the PR (planned).",
       },
     ],
     rows: [
