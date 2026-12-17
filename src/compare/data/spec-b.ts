@@ -23,7 +23,7 @@ export const SPEC_B: Competitor[] = [
       },
       {
         title: "A gate on the PR",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [
@@ -77,7 +77,7 @@ export const SPEC_B: Competitor[] = [
       },
       {
         title: "A gate on the PR",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [
@@ -128,7 +128,7 @@ export const SPEC_B: Competitor[] = [
       },
       {
         title: "A gate on the PR",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [
@@ -177,7 +177,7 @@ export const SPEC_B: Competitor[] = [
       },
       {
         title: "A gate on the PR",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [

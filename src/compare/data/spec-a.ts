@@ -19,7 +19,7 @@ export const SPEC_A: Competitor[] = [
       },
       {
         title: "Evidence and a verdict",
-        text: "Each report has evidence. The verdict goes on the PR, and a required check blocks merge (planned).",
+        text: "Each report has evidence, and a required check blocks merge. The verdict goes on the PR (planned).",
       },
       {
         title: "Plans that build up",
@@ -77,7 +77,7 @@ export const SPEC_A: Competitor[] = [
       },
       {
         title: "A verdict on the PR",
-        text: "Each report has evidence. A required check blocks merge until it passes (planned).",
+        text: "Each report has evidence. A required check blocks merge until it passes.",
       },
     ],
     rows: [
@@ -135,7 +135,7 @@ export const SPEC_A: Competitor[] = [
       },
       {
         title: "A gate on the PR",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [
@@ -190,7 +190,7 @@ export const SPEC_A: Competitor[] = [
       },
       {
         title: "A merge gate",
-        text: "A required check blocks merge until the report passes (planned).",
+        text: "A required check blocks merge until the report passes.",
       },
     ],
     rows: [
