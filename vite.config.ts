@@ -1,11 +1,43 @@
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
+// Dev only: serve the comparison routes as pre-rendered HTML. The build writes
+// the same pages with scripts/prerender.mjs.
+function comparePagesDev(): Plugin {
+  return {
+    name: "compare-pages-dev",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use(async (request, response, next) => {
+        const path = (request.url ?? "").split("?")[0] ?? "";
+        if (!path.startsWith("/compare")) return next();
+        try {
+          const { renderDocument } =
+            await server.ssrLoadModule("/src/prerender.tsx");
+          const raw = (await readFile(page("./index.html"), "utf8")).replace(
+            "/src/main.tsx",
+            "/src/styles-entry.ts",
+          );
+          const template = await server.transformIndexHtml(path, raw);
+          const route = path.endsWith("/") ? path : path + "/";
+          const html = renderDocument(template, route);
+          if (html === undefined) return next();
+          response.setHeader("Content-Type", "text/html");
+          response.end(html);
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), comparePagesDev()],
   build: {
     rollupOptions: {
       input: {

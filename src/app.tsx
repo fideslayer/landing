@@ -1,6 +1,7 @@
-import { APP_URL, DOCS_URL, MCP_DOCS_URL } from "./app-url";
+import { DOCS_URL, MCP_DOCS_URL } from "./app-url";
 import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
 import { Icon } from "./icon";
+import { LoginButton } from "./login-button";
 import { Masthead } from "./masthead";
 import { SectionHead } from "./section-head";
 import {
@@ -10,19 +11,9 @@ import {
   ProofFigure,
   RunningNowScreen,
 } from "./verdict-screens";
-import arrowRightIcon from "./icons/arrow-right.svg";
 import logoMarkIcon from "./icons/logo-mark-32.svg";
 
 const GITHUB_APP_URL = "https://github.com/apps/fideslayer";
-
-function LoginButton() {
-  return (
-    <a className="button" href={APP_URL}>
-      <span className="label">Login / Register</span>
-      <Icon src={arrowRightIcon} width={24} height={24} />
-    </a>
-  );
-}
 
 const TOOLS = [
   ["list_flows", "List the Flows."],
@@ -190,6 +181,9 @@ function App() {
               </a>
               <a className="text-link label" href={MCP_DOCS_URL}>
                 MCP
+              </a>
+              <a className="text-link label" href="/compare/">
+                Compare
               </a>
             </nav>
           </footer>
