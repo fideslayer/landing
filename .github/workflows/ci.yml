@@ -95,7 +95,8 @@ jobs:
   deploy-preview:
     name: Deploy preview artifact
     # Exercises the same Wrangler deploy step on PRs, to a non-production Pages branch.
-    if: github.event_name == 'pull_request'
+    # Dependabot PRs get no environment secrets, so this deploy would fail for them.
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
     needs: validate
     runs-on: ubuntu-latest
     # The Cloudflare secrets live in this environment; --branch keeps the deploy off production.
