@@ -1,4 +1,4 @@
-// Writes one static HTML file per comparison route into dist/, plus sitemap.xml.
+// Writes one static HTML file per route into dist/, plus sitemap.xml and the 404 page.
 // Run after `vite build` and `vite build --ssr src/entry/prerender.tsx --outDir dist-ssr`.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const ssrDir = new URL("../dist-ssr/", import.meta.url);
-const { ROUTES, renderDocument, sitemapXml } = await import(
+const { ROUTES, renderDocument, renderNotFound, sitemapXml } = await import(
   new URL("prerender.js", ssrDir).href
 );
 
@@ -23,5 +23,6 @@ for (const route of ROUTES) {
   await writeFile(join(dir, "index.html"), html);
 }
 await writeFile(join(dist, "sitemap.xml"), sitemapXml());
+await writeFile(join(dist, "404.html"), renderNotFound(template));
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`Prerendered ${ROUTES.length} comparison pages.`);
+console.log(`Prerendered ${ROUTES.length} pages and the 404 page.`);
