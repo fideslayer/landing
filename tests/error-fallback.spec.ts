@@ -5,7 +5,7 @@ const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 // Replace the app module with one that throws, so the real boundary renders.
 test.beforeEach(async ({ page }) => {
-  await page.route("**/src/app.tsx*", async (route) => {
+  await page.route("**/src/entry/app.tsx*", async (route) => {
     await route.fulfill({
       contentType: "text/javascript",
       body: 'export default function App() { throw new Error("test crash"); }',

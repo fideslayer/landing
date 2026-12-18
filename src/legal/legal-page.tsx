@@ -3,7 +3,7 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource/dm-mono/latin-400.css";
 import "../styles.css";
 import { DOCS_URL } from "../url/app-url";
-import { ErrorBoundary } from "../error-boundary";
+import { ErrorBoundary } from "../entry/error-boundary";
 import { Icon } from "../components/icon";
 import logoMarkIcon from "../icons/logo-mark-32.svg";
 import { Masthead } from "../components/masthead";

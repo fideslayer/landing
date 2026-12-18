@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
-import { findCompetitor } from "./compare/competitors";
-import { ComparePage, HUB_PATH, HubPage } from "./compare/pages";
-import { ROUTES, headTags, sitemapXml } from "./compare/seo";
+import { findCompetitor } from "../compare/competitors";
+import { ComparePage, HUB_PATH, HubPage } from "../compare/pages";
+import { ROUTES, headTags, sitemapXml } from "../compare/seo";
 
 export { ROUTES, sitemapXml };
 

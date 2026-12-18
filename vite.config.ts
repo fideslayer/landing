@@ -16,11 +16,12 @@ function comparePagesDev(): Plugin {
         const path = (request.url ?? "").split("?")[0] ?? "";
         if (!path.startsWith("/compare")) return next();
         try {
-          const { renderDocument } =
-            await server.ssrLoadModule("/src/prerender.tsx");
+          const { renderDocument } = await server.ssrLoadModule(
+            "/src/entry/prerender.tsx",
+          );
           const raw = (await readFile(page("./index.html"), "utf8")).replace(
-            "/src/main.tsx",
-            "/src/styles-entry.ts",
+            "/src/entry/main.tsx",
+            "/src/entry/styles-entry.ts",
           );
           const template = await server.transformIndexHtml(path, raw);
           const route = path.endsWith("/") ? path : path + "/";
