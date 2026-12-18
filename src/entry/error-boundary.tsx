@@ -1,10 +1,10 @@
 import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
 import type { ReactNode } from "react";
-import honeycombDark from "../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg";
-import honeycombLight from "../assets/illustrations/fideslayer-broken-honeycomb.svg";
-import { Icon } from "./components/icon";
-import { Masthead } from "./components/masthead";
-import arrowRightIcon from "./icons/arrow-right.svg";
+import honeycombDark from "../../assets/illustrations/fideslayer-broken-honeycomb-reversed.svg";
+import honeycombLight from "../../assets/illustrations/fideslayer-broken-honeycomb.svg";
+import { Icon } from "../components/icon";
+import { Masthead } from "../components/masthead";
+import arrowRightIcon from "../icons/arrow-right.svg";
 
 type ErrorBoundaryProperties = {
   children: ReactNode;

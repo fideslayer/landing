@@ -9,7 +9,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "pnpm test:package-safety && tsc -b && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "pnpm test:package-safety && tsc -b && vite build && vite build --ssr src/entry/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format:check": "prettier --check .claude/settings.json DEPLOYMENT.md eslint.a11y.config.js eslint.config.js index.html package.json playwright.config.ts README.md scripts src tests tsconfig.json vite.config.ts",
