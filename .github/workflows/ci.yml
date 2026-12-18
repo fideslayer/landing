@@ -51,7 +51,8 @@ jobs:
 
   changeset:
     name: Require a changeset
-    if: github.event_name == 'pull_request'
+    # Dependabot PRs add no changeset file, so they skip this check; a push by anyone else still runs it.
+    if: github.event_name == 'pull_request' && (github.event.pull_request.user.login != 'dependabot[bot]' || github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
