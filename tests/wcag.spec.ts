@@ -10,4 +10,8 @@ test("landing page has no WCAG A/AA violations", async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
-// /privacy/ and /terms/ are unpublished until the legal facts exist; restore their WCAG checks with the pages.
+test("/privacy/ has no WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/privacy/", { waitUntil: "networkidle" });
+  const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+  expect(results.violations).toEqual([]);
+});

@@ -64,9 +64,6 @@ function LegalPage({ content }: { content: LegalPageContent }) {
           <a className="text-link label" href="/privacy/">
             Privacy
           </a>
-          <a className="text-link label" href="/terms/">
-            Terms
-          </a>
           <a className="text-link label" href={DOCS_URL}>
             Docs
           </a>

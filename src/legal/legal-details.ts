@@ -1,5 +1,9 @@
 export const LAST_UPDATED = "2026-12-15";
 
+// Public contact until a mailbox exists: GitHub private vulnerability reporting.
+export const PRIVACY_CONTACT_URL =
+  "https://github.com/fideslayer/landing/security/advisories/new";
+
 // Facts that no FidesLayer repository states. Replace each value here, once, when the owner supplies it.
 export const LEGAL_ENTITY = "[legal entity name]";
 export const POSTAL_ADDRESS = "[postal address]";

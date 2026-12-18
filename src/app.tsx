@@ -185,6 +185,9 @@ function App() {
               <a className="text-link label" href="/compare/">
                 Compare
               </a>
+              <a className="text-link label" href="/privacy/">
+                Privacy
+              </a>
             </nav>
           </footer>
         </section>

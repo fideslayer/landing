@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, LEGAL_ENTITY, POSTAL_ADDRESS } from "./legal-details";
+import { PRIVACY_CONTACT_URL } from "./legal-details";
 import type { LegalPageContent } from "./legal-types";
 
 export const PRIVACY_CONTENT: LegalPageContent = {
@@ -7,8 +7,8 @@ export const PRIVACY_CONTENT: LegalPageContent = {
     {
       title: "Who is responsible",
       blocks: [
-        `${LEGAL_ENTITY} ("FidesLayer", "we", "us") runs FidesLayer. We decide why and how we process the personal data in this policy. In data protection terms, we are the controller.`,
-        `Our address is ${POSTAL_ADDRESS}. You can reach us at ${CONTACT_EMAIL}.`,
+        `FidesLayer ("we", "us") runs FidesLayer. We decide why and how we process the personal data in this policy. In data protection terms, we are the controller.`,
+        `You can reach us at ${PRIVACY_CONTACT_URL}.`,
         "Your team may put its own content into FidesLayer, such as Flows, Runs and evidence. For that content, your team decides what goes in, and we process it on your team's behalf.",
         "This policy covers fideslayer.com, the FidesLayer app, the FidesLayer GitHub App and the FidesLayer MCP server.",
       ],
@@ -122,7 +122,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
       title: "Your rights",
       blocks: [
         "You have the right to access your data, correct it, delete it, restrict its use, receive it in a portable format, and object to our use of it.",
-        `To use a right, write to ${CONTACT_EMAIL}. We answer within one month. We may ask you to prove who you are.`,
+        `To use a right, write to us at ${PRIVACY_CONTACT_URL}. We answer within one month. We may ask you to prove who you are.`,
         "You can also complain to your local data protection authority.",
       ],
     },
@@ -148,7 +148,7 @@ export const PRIVACY_CONTENT: LegalPageContent = {
     {
       title: "Contact",
       blocks: [
-        `Questions about this policy or your data? Write to ${CONTACT_EMAIL}, or by post to ${LEGAL_ENTITY}, ${POSTAL_ADDRESS}.`,
+        `Questions about this policy or your data? Write to us at ${PRIVACY_CONTACT_URL}. This is a private GitHub channel that only FidesLayer maintainers can read.`,
       ],
     },
   ],
