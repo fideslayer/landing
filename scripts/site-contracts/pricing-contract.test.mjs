@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readText } from "./contract-fixtures.mjs";
+import { readText } from "../shared/contract-fixtures.mjs";
 
 const pricingPageUrl = new URL(
-  "../src/pricing/pricing-page.tsx",
+  "../../src/pricing/pricing-page.tsx",
   import.meta.url,
 );
-const appUrl = new URL("../src/entry/app.tsx", import.meta.url);
-const prerenderUrl = new URL("./prerender.mjs", import.meta.url);
+const appUrl = new URL("../../src/entry/app.tsx", import.meta.url);
+const prerenderUrl = new URL("../prerender.mjs", import.meta.url);
 
 test("the footer links to the pricing page", async () => {
   const app = await readText(appUrl);

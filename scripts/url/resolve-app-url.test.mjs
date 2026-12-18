@@ -5,7 +5,7 @@ import test from "node:test";
 import ts from "typescript";
 
 const sourcePath = fileURLToPath(
-  new URL("../src/url/resolve-app-url.ts", import.meta.url),
+  new URL("../../src/url/resolve-app-url.ts", import.meta.url),
 );
 // The path is a module-local constant, not caller-controlled input.
 // eslint-disable-next-line security/detect-non-literal-fs-filename

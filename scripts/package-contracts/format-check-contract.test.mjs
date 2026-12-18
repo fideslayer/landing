@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { packageManifestUrl, readJson } from "./contract-fixtures.mjs";
+import { packageManifestUrl, readJson } from "../shared/contract-fixtures.mjs";
 
 test("format check covers root TypeScript and browser-test configuration", async () => {
   const manifest = await readJson(packageManifestUrl);

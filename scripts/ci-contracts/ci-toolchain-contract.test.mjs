@@ -4,9 +4,12 @@ import {
   packageManifestUrl,
   readJson,
   readText,
-} from "./contract-fixtures.mjs";
+} from "../shared/contract-fixtures.mjs";
 
-const ciWorkflowUrl = new URL("../.github/workflows/ci.yml", import.meta.url);
+const ciWorkflowUrl = new URL(
+  "../../.github/workflows/ci.yml",
+  import.meta.url,
+);
 
 test("CI installs frozen dependencies with the manifest's Node and pnpm versions", async () => {
   const [workflow, manifest] = await Promise.all([

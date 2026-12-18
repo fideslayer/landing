@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const tsconfigUrl = new URL("../tsconfig.json", import.meta.url);
+const tsconfigUrl = new URL("../../tsconfig.json", import.meta.url);
 
 async function readTsconfig() {
   // The URL is a module-local constant, not caller-controlled input.
