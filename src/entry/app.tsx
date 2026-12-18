@@ -42,6 +42,10 @@ function App() {
                 Your AI agent runs FidesLayer Flows on the pull request and
                 collects evidence. The GitHub check shows the verdict.
               </p>
+              <p className="body">
+                A Flow is a checked list of steps your agent runs on a pull
+                request. This page is in English: your browser can translate it.
+              </p>
               <div className="actions">
                 <LoginButton />
                 <a className="text-link label" href={DOCS_URL}>

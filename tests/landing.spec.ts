@@ -17,3 +17,12 @@ test("landing page matches the committed visual contract", async ({ page }) => {
     scale: "css",
   });
 });
+
+test("hero explains what a Flow is", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(
+    page.getByText(
+      "A Flow is a checked list of steps your agent runs on a pull request.",
+    ),
+  ).toBeVisible();
+});
