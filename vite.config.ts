@@ -5,8 +5,8 @@ import react from "@vitejs/plugin-react";
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
-// Dev only: serve the comparison routes as pre-rendered HTML. The build writes
-// the same pages with scripts/prerender.mjs.
+// Dev only: serve the comparison and pricing routes as pre-rendered HTML. The
+// build writes the same pages with scripts/prerender.mjs.
 function comparePagesDev(): Plugin {
   return {
     name: "compare-pages-dev",
@@ -14,7 +14,9 @@ function comparePagesDev(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const path = (request.url ?? "").split("?")[0] ?? "";
-        if (!path.startsWith("/compare")) return next();
+        if (!path.startsWith("/compare") && !path.startsWith("/pricing")) {
+          return next();
+        }
         try {
           const { renderDocument } = await server.ssrLoadModule(
             "/src/entry/prerender.tsx",
