@@ -2,11 +2,14 @@ import { renderToString } from "react-dom/server";
 import { findCompetitor } from "../compare/competitors";
 import { ComparePage, HUB_PATH, HubPage } from "../compare/pages";
 import { ROUTES, headTags, sitemapXml } from "../compare/seo";
+import { NotFoundPage } from "../not-found/not-found-page";
+import { PRICING_PATH, PricingPage } from "../pricing/pricing-page";
 
 export { ROUTES, sitemapXml };
 
 function renderBody(path: string): string | undefined {
   if (path === HUB_PATH) return renderToString(<HubPage />);
+  if (path === PRICING_PATH) return renderToString(<PricingPage />);
   const slug = path.slice(HUB_PATH.length).replace(/\/$/, "");
   const competitor = findCompetitor(slug);
   return competitor === undefined
@@ -14,7 +17,17 @@ function renderBody(path: string): string | undefined {
     : renderToString(<ComparePage competitor={competitor} />);
 }
 
-/** Fill the landing HTML template with one comparison route; undefined when the path is not a route. */
+function stripHead(template: string): string {
+  return template
+    .replace(/<title>[\s\S]*?<\/title>/, "")
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(
+      /<meta\s+(?:name|property)="(?:description|og:[^"]*|twitter:[^"]*)"[^>]*>/g,
+      "",
+    );
+}
+
+/** Fill the landing HTML template with one static route; undefined when the path is not a route. */
 export function renderDocument(
   template: string,
   path: string,
@@ -22,13 +35,20 @@ export function renderDocument(
   const route = ROUTES.find((candidate) => candidate.path === path);
   const body = renderBody(path);
   if (route === undefined || body === undefined) return undefined;
-  return template
-    .replace(/<title>[\s\S]*?<\/title>/, "")
-    .replace(/<link rel="canonical"[^>]*>/, "")
-    .replace(
-      /<meta\s+(?:name|property)="(?:description|og:[^"]*|twitter:[^"]*)"[^>]*>/g,
-      "",
-    )
+  return stripHead(template)
     .replace("</head>", () => `    ${headTags(route)}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+}
+
+export function renderNotFound(template: string): string {
+  return stripHead(template)
+    .replace(
+      "</head>",
+      () =>
+        `    <title>Page not found — FidesLayer</title>\n    <meta name="robots" content="noindex" />\n  </head>`,
+    )
+    .replace(
+      '<div id="root"></div>',
+      () => `<div id="root">${renderToString(<NotFoundPage />)}</div>`,
+    );
 }
