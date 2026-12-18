@@ -54,7 +54,7 @@ test("CI pins third-party actions to immutable commit SHAs", async () => {
   const workflow = await readText(ciWorkflowUrl);
   const pinnedActions = {
     "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
-    "actions/setup-node": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+    "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
     "actions/upload-artifact": "ea165f8d65b6e75b540449e92b4886f43607fa02",
     "actions/download-artifact": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
   };
