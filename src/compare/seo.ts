@@ -1,3 +1,4 @@
+import { PRICING_PATH } from "../pricing/pricing-page";
 import { COMPETITORS } from "./competitors";
 import { HUB_PATH, competitorPath } from "./pages";
 import { POSITIONING } from "./shared";
@@ -74,9 +75,35 @@ const competitorMeta = (c: Competitor): RouteMeta => ({
   ],
 });
 
+const pricingMeta = (): RouteMeta => ({
+  path: PRICING_PATH,
+  title: "FidesLayer pricing: free during the design-partner pilot",
+  description:
+    "FidesLayer is free during the design-partner pilot. There is no price for now, and a free tier comes later.",
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "FidesLayer pricing",
+      url: `${ORIGIN}${PRICING_PATH}`,
+      description:
+        "FidesLayer is free during the design-partner pilot. There is no price for now, and a free tier comes later.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        crumb("Home", "/", 1),
+        crumb("Pricing", PRICING_PATH, 2),
+      ],
+    },
+  ],
+});
+
 export const ROUTES: RouteMeta[] = [
   hubMeta(),
   ...COMPETITORS.map(competitorMeta),
+  pricingMeta(),
 ];
 
 const escapeAttribute = (value: string) =>
