@@ -1,4 +1,4 @@
-import { DOCS_URL, MCP_DOCS_URL } from "./app-url";
+import { DOCS_URL, MCP_DOCS_URL } from "./url/app-url";
 import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
 import { Icon } from "./icon";
 import { LoginButton } from "./login-button";

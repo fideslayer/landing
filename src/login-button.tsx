@@ -1,4 +1,4 @@
-import { APP_URL } from "./app-url";
+import { APP_URL } from "./url/app-url";
 import { Icon } from "./icon";
 import arrowRightIcon from "./icons/arrow-right.svg";
 
