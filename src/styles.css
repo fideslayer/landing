@@ -541,7 +541,7 @@ button:focus-visible {
   }
 }
 
-/* Error fallback (src/error-boundary.tsx), Figma "Landing error fallback". */
+/* Error fallback (src/entry/error-boundary.tsx), Figma "Landing error fallback". */
 .error-page {
   display: flex;
   flex-direction: column;

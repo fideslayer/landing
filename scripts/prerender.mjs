@@ -1,5 +1,5 @@
 // Writes one static HTML file per comparison route into dist/, plus sitemap.xml.
-// Run after `vite build` and `vite build --ssr src/prerender.tsx --outDir dist-ssr`.
+// Run after `vite build` and `vite build --ssr src/entry/prerender.tsx --outDir dist-ssr`.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
