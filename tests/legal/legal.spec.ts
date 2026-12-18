@@ -24,19 +24,12 @@ const PAGES = [
     path: "/privacy/",
     title: "Privacy policy",
     sections: 15,
-    otherLink: { name: "Terms", href: "/terms/" },
-  },
-  {
-    path: "/terms/",
-    title: "Terms of service",
-    sections: 16,
-    otherLink: { name: "Privacy", href: "/privacy/" },
+    otherLink: { name: "Docs", href: "https://docs.fideslayer.com" },
   },
 ];
 
-// The pages are unpublished until the legal facts exist (owner decision 2026-12-15); un-skip with them.
 for (const { path, title, sections, otherLink } of PAGES) {
-  test.skip(`${title} page has its sections, final text and a link to the other legal page`, async ({
+  test(`${title} page has its sections, final text and a link to the other legal page`, async ({
     page,
   }) => {
     await page.goto(path, { waitUntil: "networkidle" });

@@ -1,0 +1,5 @@
+Contact: https://github.com/fideslayer/landing/security/advisories/new
+Expires: 2027-12-18T00:00:00Z
+Preferred-Languages: en
+Policy: https://github.com/fideslayer/landing/blob/main/SECURITY.md
+Canonical: https://fideslayer.com/.well-known/security.txt
