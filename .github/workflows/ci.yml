@@ -47,6 +47,7 @@ jobs:
           name: landing-dist-${{ github.sha }}
           path: dist
           if-no-files-found: error
+          include-hidden-files: true # keeps dist/.well-known/security.txt
           retention-days: 7
 
   changeset:
