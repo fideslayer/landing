@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readText } from "./contract-fixtures.mjs";
+import { readText } from "../shared/contract-fixtures.mjs";
 
-const ciWorkflowUrl = new URL("../.github/workflows/ci.yml", import.meta.url);
+const ciWorkflowUrl = new URL(
+  "../../.github/workflows/ci.yml",
+  import.meta.url,
+);
 
 test("CI runs the repository formatting check before validation", async () => {
   const workflow = await readText(ciWorkflowUrl);

@@ -19,11 +19,11 @@ function transpile(relativePath) {
 }
 
 const resolveAppUrlModuleUrl = `data:text/javascript,${encodeURIComponent(
-  transpile("../src/url/resolve-app-url.ts"),
+  transpile("../../src/url/resolve-app-url.ts"),
 )}`;
 const { default: defaultAppUrl } = await import(resolveAppUrlModuleUrl);
 
-const appUrlSource = transpile("../src/url/app-url.ts")
+const appUrlSource = transpile("../../src/url/app-url.ts")
   .replace("./resolve-app-url", resolveAppUrlModuleUrl)
   .replace("import.meta.env.VITE_APP_URL", "globalThis.__TEST_VITE_APP_URL__");
 

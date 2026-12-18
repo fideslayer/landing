@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const linecheckConfigUrl = new URL("../linecheck.yml", import.meta.url);
+const linecheckConfigUrl = new URL("../../linecheck.yml", import.meta.url);
 
 async function readLinecheckConfig() {
   // The URL is a module-local constant, not caller-controlled input.

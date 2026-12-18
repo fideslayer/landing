@@ -5,7 +5,7 @@ import {
   readJson,
   readText,
   readmeUrl,
-} from "./contract-fixtures.mjs";
+} from "../shared/contract-fixtures.mjs";
 
 async function readPackageManifest() {
   return readJson(packageManifestUrl);

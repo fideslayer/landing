@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { playwrightConfigUrl, readText } from "./contract-fixtures.mjs";
+import { playwrightConfigUrl, readText } from "../shared/contract-fixtures.mjs";
 
 test("browser audits fail when their dedicated Vite port is occupied", async () => {
   const playwrightConfig = await readText(playwrightConfigUrl);
