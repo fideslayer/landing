@@ -2,7 +2,7 @@ import ReactDOM from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource/dm-mono/latin-400.css";
 import "../styles.css";
-import { DOCS_URL } from "../app-url";
+import { DOCS_URL } from "../url/app-url";
 import { ErrorBoundary } from "../error-boundary";
 import { Icon } from "../icon";
 import logoMarkIcon from "../icons/logo-mark-32.svg";

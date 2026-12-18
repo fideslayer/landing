@@ -1,4 +1,4 @@
-import { DOCS_URL } from "../app-url";
+import { DOCS_URL } from "../url/app-url";
 import { LoginButton } from "../login-button";
 import { Masthead } from "../masthead";
 import { SectionHead } from "../section-head";
