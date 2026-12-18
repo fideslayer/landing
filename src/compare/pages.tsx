@@ -1,7 +1,7 @@
 import { DOCS_URL } from "../url/app-url";
-import { LoginButton } from "../login-button";
-import { Masthead } from "../masthead";
-import { SectionHead } from "../section-head";
+import { LoginButton } from "../components/login-button";
+import { Masthead } from "../components/masthead";
+import { SectionHead } from "../components/section-head";
 import { COMPETITORS } from "./competitors";
 import { AS_OF, PLANNED, POSITIONING, WORKS_TODAY } from "./shared";
 import { GROUPS, type Competitor } from "./types";

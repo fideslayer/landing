@@ -1,5 +1,5 @@
 import { useState } from "react";
-import copyIcon from "./icons/copy.svg";
+import copyIcon from "../icons/copy.svg";
 import { Icon } from "./icon";
 
 export const MCP_URL = "https://mcp.fideslayer.com/mcp";

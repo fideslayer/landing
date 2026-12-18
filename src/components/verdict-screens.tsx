@@ -1,15 +1,15 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./icon";
 import { SectionHead } from "./section-head";
-import arrowLeftIcon from "./icons/arrow-left.svg";
-import arrowRightIcon from "./icons/arrow-right.svg";
-import copyIcon from "./icons/copy.svg";
-import logoIcon from "./icons/logo-small.svg";
-import playIcon from "./icons/play.svg";
-import circleCheckIcon from "./icons/circle-check.svg";
-import circleNotchIcon from "./icons/circle-notch.svg";
-import hourglassIcon from "./icons/hourglass-half.svg";
-import liveDotIcon from "./icons/live-dot.svg";
+import arrowLeftIcon from "../icons/arrow-left.svg";
+import arrowRightIcon from "../icons/arrow-right.svg";
+import copyIcon from "../icons/copy.svg";
+import logoIcon from "../icons/logo-small.svg";
+import playIcon from "../icons/play.svg";
+import circleCheckIcon from "../icons/circle-check.svg";
+import circleNotchIcon from "../icons/circle-notch.svg";
+import hourglassIcon from "../icons/hourglass-half.svg";
+import liveDotIcon from "../icons/live-dot.svg";
 
 // Decorative app screens. They are drawn at 1440x900 and scaled down by CSS,
 // so they hold no interactive controls and are hidden from assistive tech.
