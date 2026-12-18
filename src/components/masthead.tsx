@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon } from "./icon";
-import logoIcon from "./icons/logo-small.svg";
+import logoIcon from "../icons/logo-small.svg";
 
 type MastheadProperties = {
   brandHref: string;

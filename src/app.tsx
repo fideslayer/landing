@@ -1,16 +1,16 @@
 import { DOCS_URL, MCP_DOCS_URL } from "./url/app-url";
-import { CopyAgentPrompt, MCP_URL } from "./copy-prompt";
-import { Icon } from "./icon";
-import { LoginButton } from "./login-button";
-import { Masthead } from "./masthead";
-import { SectionHead } from "./section-head";
+import { CopyAgentPrompt, MCP_URL } from "./components/copy-prompt";
+import { Icon } from "./components/icon";
+import { LoginButton } from "./components/login-button";
+import { Masthead } from "./components/masthead";
+import { SectionHead } from "./components/section-head";
 import {
   GoScreen,
   NoGoScreen,
   NotApplicableScreen,
   ProofFigure,
   RunningNowScreen,
-} from "./verdict-screens";
+} from "./components/verdict-screens";
 import logoMarkIcon from "./icons/logo-mark-32.svg";
 
 const GITHUB_APP_URL = "https://github.com/apps/fideslayer";
