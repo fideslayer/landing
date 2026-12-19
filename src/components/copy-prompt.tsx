@@ -31,7 +31,7 @@ export function CopyAgentPrompt() {
       <button type="button" className="copy-button" onClick={copyPrompt}>
         <Icon src={copyIcon} width={16} height={16} />
         <span className="label">
-          {state === "copied" ? "Copied" : "Copy agent prompt"}
+          {state === "copied" ? "Copied" : "For developers: copy agent prompt"}
         </span>
       </button>
       <span className="sr-only" aria-live="polite">
