@@ -29,9 +29,7 @@ function App() {
     <div className="page">
       <main id="top">
         <section className="section" aria-labelledby="hero-title">
-          <Masthead brandHref="#top" tagline="Agentic trust layer">
-            <CopyAgentPrompt />
-          </Masthead>
+          <Masthead brandHref="#top" tagline="Agentic trust layer" />
           <SectionHead number="01" name="PR GATE" />
           <div className="hero-grid">
             <div className="stack">

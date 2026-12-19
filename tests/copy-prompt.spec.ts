@@ -16,7 +16,6 @@ test("copy agent prompt puts the MCP prompt on the clipboard", async ({
 
   await page
     .getByRole("button", { name: "For developers: copy agent prompt" })
-    .first()
     .click();
 
   await expect(
@@ -41,6 +40,34 @@ test("copy agent prompt is hidden on phone widths", async ({
   const name = "For developers: copy agent prompt";
   await expect(
     page.getByRole("button", { name, includeHidden: true }),
-  ).toHaveCount(2);
+  ).toHaveCount(1);
   await expect(page.getByRole("button", { name })).toHaveCount(0);
+});
+
+test("the first screen has one start action and the prompt sits in the setup section", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const prompt = page.getByRole("button", {
+    name: "For developers: copy agent prompt",
+    includeHidden: true,
+  });
+  await expect(prompt).toHaveCount(1);
+  await expect(page.locator("header.masthead").getByRole("button")).toHaveCount(
+    0,
+  );
+  await expect(
+    page
+      .getByRole("region", { name: "One prompt for your agent." })
+      .getByRole("button", {
+        name: "For developers: copy agent prompt",
+        includeHidden: true,
+      }),
+  ).toHaveCount(1);
+  await expect(
+    page
+      .locator("section[aria-labelledby='hero-title']")
+      .getByRole("link", { name: "Get started" }),
+  ).toHaveCount(1);
 });
