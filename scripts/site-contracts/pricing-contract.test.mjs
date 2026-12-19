@@ -19,6 +19,26 @@ test("the footer links to the pricing page", async () => {
   );
 });
 
+test("the hero states the pilot terms and shows See pricing as a button", async () => {
+  const app = await readText(appUrl);
+
+  assert.match(
+    app,
+    /There is no price for now\./,
+    "The hero must say there is no price for now during the pilot.",
+  );
+
+  const tags = app.match(/<a\b[^>]*>/g) ?? [];
+  assert.ok(
+    tags.some(
+      (tag) =>
+        tag.includes('className="button button-secondary"') &&
+        tag.includes('href="/pricing/"'),
+    ),
+    'The hero must link to /pricing/ with class "button button-secondary".',
+  );
+});
+
 test("the pricing page never states a price or tier", async () => {
   const page = await readText(pricingPageUrl);
 
