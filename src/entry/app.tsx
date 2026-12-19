@@ -14,6 +14,7 @@ import {
 import logoMarkIcon from "../icons/logo-mark-32.svg";
 
 const GITHUB_APP_URL = "https://github.com/apps/fideslayer";
+const GATE_DOCS_URL = `${DOCS_URL}/gate-pull-requests/`;
 
 const TOOLS = [
   ["list_flows", "List the Flows."],
@@ -101,6 +102,27 @@ function App() {
               <p className="mono">check: validation</p>
             </li>
           </ol>
+          <div className="spacer" />
+          <nav className="stack" aria-label="Set up FidesLayer">
+            <p className="body">Set up in three steps.</p>
+            <ol className="body">
+              <li>
+                <a className="text-link label" href={GATE_DOCS_URL}>
+                  Install the GitHub App and require the check
+                </a>
+              </li>
+              <li>
+                <a className="text-link label" href={MCP_DOCS_URL}>
+                  Connect your agent to the FidesLayer MCP server
+                </a>
+              </li>
+              <li>
+                <a className="text-link label" href="#prompt-title">
+                  Copy the prompt for your agent
+                </a>
+              </li>
+            </ol>
+          </nav>
         </section>
 
         <section className="section" aria-labelledby="verdict-title">
