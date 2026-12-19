@@ -5,7 +5,7 @@ import arrowRightIcon from "../icons/arrow-right.svg";
 export function LoginButton() {
   return (
     <a className="button" href={APP_URL}>
-      <span className="label">Login / Register</span>
+      <span className="label">Get started</span>
       <Icon src={arrowRightIcon} width={24} height={24} />
     </a>
   );
