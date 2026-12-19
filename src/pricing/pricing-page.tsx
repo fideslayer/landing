@@ -21,6 +21,10 @@ export function PricingPage() {
           <p className="body">
             There is no price for now. A free tier comes later.
           </p>
+          <p className="body">
+            Pilot partners are told before the pilot ends. The free tier&apos;s
+            limits will be listed on this page.
+          </p>
           <div className="actions">
             <LoginButton />
             <a className="text-link label" href={DOCS_URL}>

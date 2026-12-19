@@ -19,6 +19,12 @@ test("/pricing/ states the pilot price and never shows the home page", async ({
   await expect(
     page.getByText("free during the design-partner pilot"),
   ).toBeVisible();
+  await expect(
+    page.getByText("Pilot partners are told before the pilot ends."),
+  ).toBeVisible();
+  await expect(
+    page.getByText("limits will be listed on this page"),
+  ).toBeVisible();
   await expect(page.locator("#hero-title")).toHaveCount(0);
   await expect(page).toHaveTitle(
     "FidesLayer pricing: free during the design-partner pilot",
