@@ -46,6 +46,7 @@ export default defineConfig({
       input: {
         main: page("./index.html"),
         privacy: page("./privacy/index.html"),
+        security: page("./security/index.html"),
         // terms/ is not built until the legal facts exist (src/legal/ is kept).
       },
     },

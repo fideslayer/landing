@@ -15,3 +15,9 @@ test("/privacy/ has no WCAG A/AA violations", async ({ page }) => {
   const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("/security/ has no WCAG A/AA violations", async ({ page }) => {
+  await page.goto("/security/", { waitUntil: "networkidle" });
+  const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+  expect(results.violations).toEqual([]);
+});
