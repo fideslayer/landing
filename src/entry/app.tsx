@@ -82,6 +82,9 @@ function App() {
                 It picks the Flows that cover the change and runs them in your
                 own environment.
               </p>
+              <p className="body">
+                Your agent runs a Flow and reports results to GitHub.
+              </p>
               <p className="mono">
                 list_flows · get_flow · create_run_for_flow
               </p>
