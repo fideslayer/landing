@@ -53,6 +53,12 @@ function App() {
                   Read the docs
                 </a>
               </div>
+              <p className="body">
+                Free during the design-partner pilot.{" "}
+                <a className="text-link label" href="/pricing/">
+                  See pricing
+                </a>
+              </p>
             </div>
             <ProofFigure caption="The GO verdict screen in the FidesLayer app.">
               <GoScreen />
