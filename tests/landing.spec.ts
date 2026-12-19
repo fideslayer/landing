@@ -26,3 +26,10 @@ test("hero explains what a Flow is", async ({ page }) => {
     ),
   ).toBeVisible();
 });
+
+test("hero says sign-in uses an email code, no password", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(
+    page.getByText("Sign in with an email code. No password."),
+  ).toBeVisible();
+});
