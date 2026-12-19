@@ -14,7 +14,10 @@ test("copy agent prompt puts the MCP prompt on the clipboard", async ({
 
   await page.goto("/", { waitUntil: "networkidle" });
 
-  await page.getByRole("button", { name: "Copy agent prompt" }).first().click();
+  await page
+    .getByRole("button", { name: "For developers: copy agent prompt" })
+    .first()
+    .click();
 
   await expect(
     page.getByRole("button", { name: "Copied" }).first(),
@@ -35,7 +38,7 @@ test("copy agent prompt is hidden on phone widths", async ({
 
   await page.goto("/", { waitUntil: "networkidle" });
 
-  const name = "Copy agent prompt";
+  const name = "For developers: copy agent prompt";
   await expect(
     page.getByRole("button", { name, includeHidden: true }),
   ).toHaveCount(2);
