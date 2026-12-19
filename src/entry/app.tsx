@@ -82,6 +82,10 @@ function App() {
                 It picks the Flows that cover the change and runs them in your
                 own environment.
               </p>
+              <p className="body">
+                Your agent runs each Flow and reports the results to FidesLayer,
+                which posts the GO or NO-GO check on GitHub.
+              </p>
               <p className="mono">
                 list_flows · get_flow · create_run_for_flow
               </p>
