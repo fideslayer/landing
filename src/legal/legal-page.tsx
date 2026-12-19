@@ -10,10 +10,12 @@ import { Masthead } from "../components/masthead";
 import { LAST_UPDATED } from "./legal-details";
 import type { LegalBlock, LegalPageContent } from "./legal-types";
 import { PRIVACY_CONTENT } from "./privacy-content";
+import { SECURITY_CONTENT } from "./security-content";
 import { TERMS_CONTENT } from "./terms-content";
 
 const LEGAL_PAGES: Record<string, LegalPageContent> = {
   privacy: PRIVACY_CONTENT,
+  security: SECURITY_CONTENT,
   terms: TERMS_CONTENT,
 };
 
@@ -63,6 +65,9 @@ function LegalPage({ content }: { content: LegalPageContent }) {
         <nav className="footer-links" aria-label="Footer">
           <a className="text-link label" href="/privacy/">
             Privacy
+          </a>
+          <a className="text-link label" href="/security/">
+            Security
           </a>
           <a className="text-link label" href={DOCS_URL}>
             Docs

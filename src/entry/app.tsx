@@ -227,6 +227,9 @@ function App() {
               <a className="text-link label" href="/privacy/">
                 Privacy
               </a>
+              <a className="text-link label" href="/security/">
+                Security
+              </a>
             </nav>
           </footer>
         </section>

@@ -26,6 +26,12 @@ const PAGES = [
     sections: 15,
     otherLink: { name: "Docs", href: "https://docs.fideslayer.com" },
   },
+  {
+    path: "/security/",
+    title: "Security",
+    sections: 5,
+    otherLink: { name: "Docs", href: "https://docs.fideslayer.com" },
+  },
 ];
 
 for (const { path, title, sections, otherLink } of PAGES) {
