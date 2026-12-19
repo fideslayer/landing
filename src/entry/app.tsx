@@ -83,7 +83,8 @@ function App() {
                 own environment.
               </p>
               <p className="body">
-                Your agent runs a Flow and reports results to GitHub.
+                Your agent runs each Flow and reports the results to FidesLayer,
+                which posts the GO or NO-GO check on GitHub.
               </p>
               <p className="mono">
                 list_flows · get_flow · create_run_for_flow
