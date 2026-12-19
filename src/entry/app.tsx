@@ -53,6 +53,7 @@ function App() {
                   Read the docs
                 </a>
               </div>
+              <p className="body">Sign in with an email code. No password.</p>
               <p className="body">
                 Free during the design-partner pilot.{" "}
                 <a className="text-link label" href="/pricing/">
