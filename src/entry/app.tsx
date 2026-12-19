@@ -53,11 +53,13 @@ function App() {
               </div>
               <p className="body">Sign in with an email code. No password.</p>
               <p className="body">
-                Free during the design-partner pilot.{" "}
-                <a className="text-link label" href="/pricing/">
-                  See pricing
-                </a>
+                Free during the design-partner pilot. There is no price for now.
               </p>
+              <div className="actions">
+                <a className="button button-secondary" href="/pricing/">
+                  <span className="label">See pricing</span>
+                </a>
+              </div>
             </div>
             <ProofFigure caption="The GO verdict screen in the FidesLayer app.">
               <GoScreen />
