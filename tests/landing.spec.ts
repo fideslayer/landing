@@ -30,6 +30,9 @@ test("hero explains what a Flow is", async ({ page }) => {
 test("hero says sign-in uses an email code, no password", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(
-    page.getByText("Sign in with an email code. No password."),
+    page.getByText("Sign in with an email code first. No password."),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "three setup steps" }),
+  ).toHaveAttribute("href", "#setup");
 });

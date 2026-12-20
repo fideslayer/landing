@@ -51,7 +51,13 @@ function App() {
                   Read the docs
                 </a>
               </div>
-              <p className="body">Sign in with an email code. No password.</p>
+              <p className="body">
+                Sign in with an email code first. No password. Then follow the{" "}
+                <a className="text-link" href="#setup">
+                  three setup steps
+                </a>
+                .
+              </p>
               <p className="body">
                 Free during the design-partner pilot. There is no price for now.
               </p>
@@ -114,7 +120,7 @@ function App() {
             </li>
           </ol>
           <div className="spacer" />
-          <nav className="stack" aria-label="Set up FidesLayer">
+          <nav id="setup" className="stack" aria-label="Set up FidesLayer">
             <p className="body">Set up in three steps.</p>
             <ol className="body">
               <li>
