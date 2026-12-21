@@ -22,7 +22,7 @@ test("hero explains what a Flow is", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(
     page.getByText(
-      "A Flow is a checked list of steps your agent runs on a pull request.",
+      "A Flow is a list of steps. Your AI agent runs each step on the pull request and records the result.",
     ),
   ).toBeVisible();
 });
