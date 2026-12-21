@@ -31,6 +31,28 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://fideslayer.com/#organization",
+            "name": "FidesLayer",
+            "url": "https://fideslayer.com/",
+            "description": "Your AI agent runs FidesLayer Flows on every pull request, collects evidence, and the GitHub check shows GO or NO-GO."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://fideslayer.com/#website",
+            "name": "FidesLayer",
+            "url": "https://fideslayer.com/",
+            "description": "Your AI agent runs FidesLayer Flows on every pull request, collects evidence, and the GitHub check shows GO or NO-GO.",
+            "publisher": { "@id": "https://fideslayer.com/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
