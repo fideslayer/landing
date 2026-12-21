@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { COMPETITORS } from "../src/compare/competitors";
+import { COMPETITORS } from "../../src/compare/competitors";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const paths = ["/compare/", ...COMPETITORS.map((c) => `/compare/${c.slug}/`)];
