@@ -43,6 +43,9 @@ export function renderDocument(
 
 /** Fill the home page body; the head and app script stay as the template has them. */
 export function renderHome(template: string): string {
+  if (!template.includes('<div id="root"></div>')) {
+    throw new Error("home template has no root placeholder");
+  }
   return template.replace(
     '<div id="root"></div>',
     () => `<div id="root">${renderToString(<App />)}</div>`,
