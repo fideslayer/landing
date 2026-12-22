@@ -38,12 +38,12 @@ function App() {
                 <span className="nogo">NO-GO</span> on every pull request.
               </h1>
               <p className="body">
-                Your AI agent runs FidesLayer Flows on the pull request and
-                collects evidence. The GitHub check shows the verdict.
+                A Flow is a list of steps. Your AI agent runs each step on the
+                pull request and records the result. The GitHub check shows the
+                verdict.
               </p>
               <p className="body">
-                A Flow is a checked list of steps your agent runs on a pull
-                request. This page is in English: your browser can translate it.
+                This page is in English: your browser can translate it.
               </p>
               <div className="actions">
                 <LoginButton />
