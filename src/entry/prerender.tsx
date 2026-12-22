@@ -1,4 +1,5 @@
 import { renderToString } from "react-dom/server";
+import App from "./app";
 import { findCompetitor } from "../compare/competitors";
 import { ComparePage, HUB_PATH, HubPage } from "../compare/pages";
 import { ROUTES, headTags, sitemapXml } from "../compare/seo";
@@ -38,6 +39,14 @@ export function renderDocument(
   return stripHead(template)
     .replace("</head>", () => `    ${headTags(route)}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+}
+
+/** Fill the home page body; the head and app script stay as the template has them. */
+export function renderHome(template: string): string {
+  return template.replace(
+    '<div id="root"></div>',
+    () => `<div id="root">${renderToString(<App />)}</div>`,
+  );
 }
 
 export function renderNotFound(template: string): string {
