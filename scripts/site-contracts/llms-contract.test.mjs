@@ -4,6 +4,7 @@ import { readText } from "../shared/contract-fixtures.mjs";
 
 const llmsUrl = new URL("../../public/llms.txt", import.meta.url);
 const indexUrl = new URL("../../index.html", import.meta.url);
+const prerenderUrl = new URL("../prerender.mjs", import.meta.url);
 
 test("llms.txt ships from public so the build copies it into dist", async () => {
   const llms = await readText(llmsUrl);
@@ -22,6 +23,16 @@ test("the compare page entry in llms.txt names the managed QA group", async () =
     llms,
     /\[Compare\]\([^)]*\/compare\/\):[^\n]*managed QA and do-it-yourself/i,
     "The Compare link must name every comparison group, including managed QA and do-it-yourself tools.",
+  );
+});
+
+test("the build fails when dist/llms.txt is missing", async () => {
+  const prerender = await readText(prerenderUrl);
+
+  assert.match(
+    prerender,
+    /access\(join\(dist, "llms\.txt"\)\)/,
+    "The post-build step must check that dist/llms.txt exists.",
   );
 });
 
