@@ -2,11 +2,20 @@ import { renderToString } from "react-dom/server";
 import App from "./app";
 import { findCompetitor } from "../compare/competitors";
 import { ComparePage, HUB_PATH, HubPage } from "../compare/pages";
+import { HOME_TITLE } from "../home/home-copy";
 import { ROUTES, headTags, sitemapXml } from "../compare/seo";
 import { NotFoundPage } from "../not-found/not-found-page";
 import { PRICING_PATH, PricingPage } from "../pricing/pricing-page";
 
-export { ROUTES, sitemapXml };
+export { HOME_TITLE, ROUTES, sitemapXml };
+
+/** A route in ROUTES has no page body, so the build cannot write it. */
+export class MissingRouteError extends Error {
+  constructor(path: string) {
+    super(`No page for ${path}`);
+    this.name = "MissingRouteError";
+  }
+}
 
 function renderBody(path: string): string | undefined {
   if (path === HUB_PATH) return renderToString(<HubPage />);
@@ -53,6 +62,9 @@ export function renderHome(template: string): string {
 }
 
 export function renderNotFound(template: string): string {
+  if (!template.includes('<div id="root"></div>')) {
+    throw new Error("404 template has no root placeholder");
+  }
   return stripHead(template)
     .replace(
       "</head>",
