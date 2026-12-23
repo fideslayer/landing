@@ -30,14 +30,20 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Runs in CI: ESLint over the repo (lint).
       - run: pnpm lint
+      # Runs in CI: accessibility lint over src (lint:a11y).
       - run: pnpm lint:a11y
+      # Runs in CI: Prettier format check (format:check).
       - run: pnpm format:check
       - run: pnpm exec playwright install --with-deps chromium
+      # Runs in CI: WCAG browser audit (test:wcag).
       - run: pnpm test:wcag
+      # Runs in CI: lint/build validation, via the build script (build).
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
+      # Runs in CI: screenshot verification against committed baselines (screenshots:test).
       - run: pnpm screenshots:test
       # The test run writes a missing baseline: reject new or changed images.
       - name: Require committed screenshot baselines
