@@ -39,7 +39,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       # Runs in CI: WCAG browser audit (test:wcag).
       - run: pnpm test:wcag
-      # Runs in CI: lint/build validation, via the build script (build).
+      # Runs in CI: production build, via the build script (build).
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
