@@ -1,11 +1,29 @@
 import { renderToString } from "react-dom/server";
+import App from "./app";
 import { findCompetitor } from "../compare/competitors";
 import { ComparePage, HUB_PATH, HubPage } from "../compare/pages";
+import { HOME_TITLE } from "../home/home-copy";
 import { ROUTES, headTags, sitemapXml } from "../compare/seo";
 import { NotFoundPage } from "../not-found/not-found-page";
 import { PRICING_PATH, PricingPage } from "../pricing/pricing-page";
 
-export { ROUTES, sitemapXml };
+export { HOME_TITLE, ROUTES, sitemapXml };
+
+/** A route in ROUTES has no page body, so the build cannot write it. */
+export class MissingRouteError extends Error {
+  constructor(path: string) {
+    super(`No page for ${path}`);
+    this.name = "MissingRouteError";
+  }
+}
+
+/** The build cannot fill or check a page from its template. */
+export class PrerenderError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PrerenderError";
+  }
+}
 
 function renderBody(path: string): string | undefined {
   if (path === HUB_PATH) return renderToString(<HubPage />);
@@ -40,7 +58,21 @@ export function renderDocument(
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
+/** Fill the home page body; the head and app script stay as the template has them. */
+export function renderHome(template: string): string {
+  if (!template.includes('<div id="root"></div>')) {
+    throw new PrerenderError("home template has no root placeholder");
+  }
+  return template.replace(
+    '<div id="root"></div>',
+    () => `<div id="root">${renderToString(<App />)}</div>`,
+  );
+}
+
 export function renderNotFound(template: string): string {
+  if (!template.includes('<div id="root"></div>')) {
+    throw new PrerenderError("404 template has no root placeholder");
+  }
   return stripHead(template)
     .replace(
       "</head>",
