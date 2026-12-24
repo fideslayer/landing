@@ -21,7 +21,7 @@ const TOOLS = [
   ["get_flow", "Read one Flow."],
   ["create_run_for_flow", "Create a run for a Flow."],
   ["submit_run_result", "Send step results and evidence."],
-  ["record_review_decision", "Record the review."],
+  ["review_run", "Record the review."],
 ];
 
 function App() {
