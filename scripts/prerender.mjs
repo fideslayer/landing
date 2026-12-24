@@ -9,6 +9,7 @@ const ssrDir = new URL("../dist-ssr/", import.meta.url);
 const {
   HOME_TITLE,
   MissingRouteError,
+  PrerenderError,
   ROUTES,
   renderDocument,
   renderHome,
@@ -21,6 +22,9 @@ const home = await readFile(join(dist, "index.html"), "utf8");
 const template = home
   .replace(/<script type="module"[^>]*><\/script>/g, "")
   .replace(/<link rel="modulepreload"[^>]*>/g, "");
+// renderDocument and renderNotFound would silently skip their head tags without this.
+if (!template.includes("</head>"))
+  throw new PrerenderError("Landing template has no </head>.");
 
 for (const route of ROUTES) {
   const html = renderDocument(template, route.path);
@@ -32,10 +36,10 @@ for (const route of ROUTES) {
 const homeHtml = renderHome(home);
 // The home page must keep one h1 and its title, since no browser test checks them here.
 if ((homeHtml.match(/<h1[\s>]/g) ?? []).length !== 1) {
-  throw new Error("Home page must have exactly one h1.");
+  throw new PrerenderError("Home page must have exactly one h1.");
 }
 if (!homeHtml.includes(`<title>${HOME_TITLE}</title>`)) {
-  throw new Error("Home page title is missing from the built HTML.");
+  throw new PrerenderError("Home page title is missing from the built HTML.");
 }
 await writeFile(join(dist, "index.html"), homeHtml);
 await writeFile(join(dist, "sitemap.xml"), sitemapXml());

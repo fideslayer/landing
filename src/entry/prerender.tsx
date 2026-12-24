@@ -17,6 +17,14 @@ export class MissingRouteError extends Error {
   }
 }
 
+/** The build cannot fill or check a page from its template. */
+export class PrerenderError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PrerenderError";
+  }
+}
+
 function renderBody(path: string): string | undefined {
   if (path === HUB_PATH) return renderToString(<HubPage />);
   if (path === PRICING_PATH) return renderToString(<PricingPage />);
@@ -53,7 +61,7 @@ export function renderDocument(
 /** Fill the home page body; the head and app script stay as the template has them. */
 export function renderHome(template: string): string {
   if (!template.includes('<div id="root"></div>')) {
-    throw new Error("home template has no root placeholder");
+    throw new PrerenderError("home template has no root placeholder");
   }
   return template.replace(
     '<div id="root"></div>',
@@ -63,7 +71,7 @@ export function renderHome(template: string): string {
 
 export function renderNotFound(template: string): string {
   if (!template.includes('<div id="root"></div>')) {
-    throw new Error("404 template has no root placeholder");
+    throw new PrerenderError("404 template has no root placeholder");
   }
   return stripHead(template)
     .replace(
