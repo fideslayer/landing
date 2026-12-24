@@ -107,7 +107,7 @@ function App() {
                 report.
               </p>
               <p className="tool-names">
-                Tools: submit_run_result · record_review_decision
+                Tools: submit_run_result · review_run
               </p>
             </li>
             <li className="step">

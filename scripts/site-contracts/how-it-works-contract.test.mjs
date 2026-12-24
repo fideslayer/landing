@@ -23,7 +23,7 @@ test("the How it works cards show tool names as secondary text", async () => {
   );
 });
 
-test("the Flow definition appears before the first tool name on the page", async () => {
+test("the Flow definition appears before the first tool name in the source", async () => {
   const app = await readText(appUrl);
   const definition = app.indexOf("A Flow is a list of steps.");
   const firstToolName = app.indexOf('className="tool-names"');
@@ -35,7 +35,7 @@ test("the Flow definition appears before the first tool name on the page", async
   );
 });
 
-test("the tool-names style is secondary: smaller and muted", async () => {
+test("the tool-names style is secondary: muted color", async () => {
   const styles = await readText(stylesUrl);
   assert.match(
     styles,
