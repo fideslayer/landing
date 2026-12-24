@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { HOME_DESCRIPTION, HOME_TITLE } from "./src/home/home-copy";
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -39,8 +40,22 @@ function comparePagesDev(): Plugin {
   };
 }
 
+// Fills the home page's title and description placeholders from one source.
+function homeCopyIntoIndex(): Plugin {
+  return {
+    name: "home-copy-into-index",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) =>
+        html
+          .replaceAll("%HOME_TITLE%", HOME_TITLE)
+          .replaceAll("%HOME_DESCRIPTION%", HOME_DESCRIPTION),
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), comparePagesDev()],
+  plugins: [react(), homeCopyIntoIndex(), comparePagesDev()],
   build: {
     rollupOptions: {
       input: {
