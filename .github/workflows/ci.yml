@@ -37,9 +37,9 @@ jobs:
       # Runs in CI: Prettier format check (format:check).
       - run: pnpm format:check
       - run: pnpm exec playwright install --with-deps chromium
-      # Runs in CI: WCAG browser audit (test:wcag).
+      # Runs in CI: the Playwright specs under tests/ (test:wcag), including the WCAG audit.
       - run: pnpm test:wcag
-      # Runs in CI: production build (build). The script also runs the package-safety tests and a type-check first.
+      # Runs in CI: production build (build). The script also runs package-safety tests, a type-check, an SSR build and prerender.
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
