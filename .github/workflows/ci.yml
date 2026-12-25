@@ -43,7 +43,7 @@ jobs:
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
-      # Runs in CI: the full Playwright suite (screenshots:test), with screenshot checks against committed baselines.
+      # Runs in CI: Playwright run of the same specs (screenshots:test), with screenshot checks against committed baselines.
       - run: pnpm screenshots:test
       # The test run writes a missing baseline: reject new or changed images.
       - name: Require committed screenshot baselines
