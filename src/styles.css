@@ -114,6 +114,16 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* Tool names in the How it works cards: small, secondary text. */
+.tool-names {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .go {
   color: var(--go);
 }
