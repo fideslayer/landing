@@ -21,7 +21,7 @@ const {
 // Vite copies public/llms.txt into dist/. Fail the build if that copy is missing.
 await access(join(dist, "llms.txt")).catch(() => {
   throw new PrerenderError(
-    `dist/llms.txt is missing. Vite should copy public/llms.txt into dist/. run ${process.env.GITHUB_RUN_ID ?? "local"} attempt ${process.env.GITHUB_RUN_ATTEMPT ?? "0"}`,
+    "dist/llms.txt is missing. Vite should copy public/llms.txt into dist/.",
   );
 });
 

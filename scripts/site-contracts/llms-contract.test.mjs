@@ -31,7 +31,7 @@ test("the build fails when dist/llms.txt is missing", async () => {
 
   assert.match(
     prerender,
-    /access\(join\(dist, "llms\.txt"\)\)/,
+    /access\(join\(dist, "llms\.txt"\)\)\.catch\(\(\) => \{\s*throw /,
     "The post-build step must check that dist/llms.txt exists.",
   );
 });
@@ -45,6 +45,10 @@ test("the JSON-LD block in index.html parses and declares Organization and WebSi
   assert.ok(block, "index.html must carry a JSON-LD block.");
 
   const data = JSON.parse(block.groups.json);
+  assert.ok(
+    Array.isArray(data["@graph"]),
+    "index.html JSON-LD must have an @graph array.",
+  );
   const types = new Set(data["@graph"].map((node) => node["@type"]));
 
   assert.ok(types.has("Organization"));
