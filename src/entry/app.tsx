@@ -21,7 +21,7 @@ const TOOLS = [
   ["get_flow", "Read one Flow."],
   ["create_run_for_flow", "Create a run for a Flow."],
   ["submit_run_result", "Send step results and evidence."],
-  ["record_review_decision", "Record the review."],
+  ["review_run", "Record the review."],
 ];
 
 function App() {
@@ -93,8 +93,8 @@ function App() {
                 Your agent runs each Flow and reports the results to FidesLayer,
                 which posts the GO or NO-GO check on GitHub.
               </p>
-              <p className="mono">
-                list_flows · get_flow · create_run_for_flow
+              <p className="tool-names">
+                Tools: list_flows · get_flow · create_run_for_flow
               </p>
             </li>
             <li className="step">
@@ -106,7 +106,9 @@ function App() {
                 Each step is passed, failed or skipped, with evidence and a
                 report.
               </p>
-              <p className="mono">submit_run_result · record_review_decision</p>
+              <p className="tool-names">
+                Tools: submit_run_result · review_run
+              </p>
             </li>
             <li className="step">
               <span className="display" aria-hidden="true">
@@ -116,7 +118,7 @@ function App() {
               <p className="body">
                 FidesLayer posts the validation check. Require it before merge.
               </p>
-              <p className="mono">check: validation</p>
+              <p className="tool-names">Check: validation</p>
             </li>
           </ol>
           <div className="spacer" />
