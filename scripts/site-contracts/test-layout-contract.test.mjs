@@ -16,7 +16,7 @@ async function specFiles(directoryUrl, prefix = "") {
           `${relativePath}/`,
         )),
       );
-    } else if (entry.name.endsWith(".spec.ts")) {
+    } else if (/\.(spec|test)\.tsx?$/.test(entry.name)) {
       files.push(relativePath);
     }
   }
@@ -25,13 +25,13 @@ async function specFiles(directoryUrl, prefix = "") {
 
 test("landing specs live in area folders, not at the top of tests/", async () => {
   const topLevel = (await readdir(testsDirectoryUrl, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".spec.ts"))
+    .filter((entry) => entry.isFile() && /\.(spec|test)\.tsx?$/.test(entry.name))
     .map((entry) => entry.name);
 
   assert.deepEqual(topLevel, []);
 });
 
-test("each spec file name is unique under tests/, so no audit runs twice", async () => {
+test("each spec file name is unique under tests/", async () => {
   const files = await specFiles(testsDirectoryUrl);
   const byName = new Map();
   for (const file of files) {
