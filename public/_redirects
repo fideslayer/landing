@@ -1,3 +1,6 @@
 # The terms page is unpublished until the legal facts exist (src/legal/ is kept).
 /terms/ / 302
 /terms / 302
+# Teams share this link; the onboarding screen is behind the app sign-in.
+/onboarding https://app.fideslayer.com 302
+/onboarding/ https://app.fideslayer.com 302
