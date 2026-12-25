@@ -1,13 +1,13 @@
 # FidesLayer
 
-> Your AI agent runs FidesLayer Flows on every pull request, collects evidence, and the GitHub check shows GO or NO-GO.
+> Your AI agent runs FidesLayer Flows on every pull request, collects the evidence, and posts a GO or NO-GO verdict as a GitHub check before you merge it.
 
 FidesLayer proves that a feature works on every pull request. Your own agent (Claude Code, Cursor, Codex) does the work. FidesLayer runs no LLM and no test agents.
 
 ## Pages
 
-- [Home](https://fideslayer.com/): FidesLayer, GO or NO-GO on every pull request.
-- [Compare](https://fideslayer.com/compare/): FidesLayer compared with code review, QA platforms and spec tools.
+- [Home](https://fideslayer.com/): FidesLayer, a GO or NO-GO verdict on every pull request.
+- [Compare](https://fideslayer.com/compare/): FidesLayer compared with code review, QA platforms, managed QA and do-it-yourself tools, and spec tools.
 - [Pricing](https://fideslayer.com/pricing/): FidesLayer is free during the design-partner pilot. There is no price for now, and a free tier comes later.
 
 ## Policies
