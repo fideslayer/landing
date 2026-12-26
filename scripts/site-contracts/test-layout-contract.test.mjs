@@ -27,9 +27,7 @@ async function specFiles(directoryUrl, prefix = "") {
 
 test("landing specs live in area folders, not at the top of tests/", async () => {
   const topLevel = (await readdir(testsDirectoryUrl, { withFileTypes: true }))
-    .filter(
-      (entry) => entry.isFile() && specSuffix.test(entry.name),
-    )
+    .filter((entry) => entry.isFile() && specSuffix.test(entry.name))
     .map((entry) => entry.name);
 
   assert.deepEqual(topLevel, []);
