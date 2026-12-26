@@ -3,6 +3,8 @@ import { readdir } from "node:fs/promises";
 import test from "node:test";
 
 const testsDirectoryUrl = new URL("../../tests/", import.meta.url);
+// Same suffixes as Playwright's default testMatch: .ts, .tsx, .js, .jsx, .mjs, .cjs.
+const specSuffix = /\.(spec|test)\.[cm]?[jt]sx?$/;
 
 async function specFiles(directoryUrl, prefix = "") {
   const entries = await readdir(directoryUrl, { withFileTypes: true });
@@ -16,7 +18,7 @@ async function specFiles(directoryUrl, prefix = "") {
           `${relativePath}/`,
         )),
       );
-    } else if (/\.(spec|test)\.tsx?$/.test(entry.name)) {
+    } else if (specSuffix.test(entry.name)) {
       files.push(relativePath);
     }
   }
@@ -26,7 +28,7 @@ async function specFiles(directoryUrl, prefix = "") {
 test("landing specs live in area folders, not at the top of tests/", async () => {
   const topLevel = (await readdir(testsDirectoryUrl, { withFileTypes: true }))
     .filter(
-      (entry) => entry.isFile() && /\.(spec|test)\.tsx?$/.test(entry.name),
+      (entry) => entry.isFile() && specSuffix.test(entry.name),
     )
     .map((entry) => entry.name);
 
