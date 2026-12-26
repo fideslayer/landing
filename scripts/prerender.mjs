@@ -30,7 +30,7 @@ const home = await readFile(join(dist, "index.html"), "utf8");
 const template = home
   .replace(/<script type="module"[^>]*><\/script>/g, "")
   .replace(/<link rel="modulepreload"[^>]*>/g, "");
-// renderDocument and renderNotFound would silently skip their head tags without this.
+// renderDocument and renderNotFound throw on a template without </head>; this fails the build first with a clear message.
 if (!template.includes("</head>"))
   throw new PrerenderError("Landing template has no </head>.");
 

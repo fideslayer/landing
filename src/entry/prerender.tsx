@@ -53,6 +53,9 @@ export function renderDocument(
   const route = ROUTES.find((candidate) => candidate.path === path);
   const body = renderBody(path);
   if (route === undefined || body === undefined) return undefined;
+  if (!template.includes("</head>")) {
+    throw new PrerenderError("page template has no </head>");
+  }
   return stripHead(template)
     .replace("</head>", () => `    ${headTags(route)}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
@@ -72,6 +75,9 @@ export function renderHome(template: string): string {
 export function renderNotFound(template: string): string {
   if (!template.includes('<div id="root"></div>')) {
     throw new PrerenderError("404 template has no root placeholder");
+  }
+  if (!template.includes("</head>")) {
+    throw new PrerenderError("404 template has no </head>");
   }
   return stripHead(template)
     .replace(
