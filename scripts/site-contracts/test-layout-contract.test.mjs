@@ -3,7 +3,7 @@ import { readdir } from "node:fs/promises";
 import test from "node:test";
 
 const testsDirectoryUrl = new URL("../../tests/", import.meta.url);
-// Same suffixes as Playwright's default testMatch: .ts, .tsx, .js, .jsx, .mjs, .cjs.
+// Playwright's default testMatch, ?(c|m)[jt]s?(x): .js .ts .mjs .cjs .mts .cts, and their .jsx and .tsx forms.
 const specSuffix = /\.(spec|test)\.[cm]?[jt]sx?$/;
 
 async function specFiles(directoryUrl, prefix = "") {
@@ -43,4 +43,20 @@ test("each spec file name is unique under tests/", async () => {
   const duplicates = [...byName.values()].filter((paths) => paths.length > 1);
 
   assert.deepEqual(duplicates, []);
+});
+
+test("the spec suffix matches each Playwright testMatch extension", () => {
+  for (const name of [
+    "a.spec.ts",
+    "a.test.tsx",
+    "a.spec.js",
+    "a.test.jsx",
+    "a.spec.mjs",
+    "a.test.cjs",
+    "a.spec.mts",
+    "a.test.cts",
+  ]) {
+    assert.match(name, specSuffix);
+  }
+  assert.doesNotMatch("a.spec.json", specSuffix);
 });
