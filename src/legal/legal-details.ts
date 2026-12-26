@@ -1,4 +1,4 @@
-export const LAST_UPDATED = "2026-12-20";
+export const LAST_UPDATED = "2026-12-25";
 
 // Public contact until a mailbox exists: GitHub private vulnerability reporting.
 export const PRIVACY_CONTACT_URL =
