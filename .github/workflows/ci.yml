@@ -30,20 +30,20 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Runs in CI: ESLint over the repo (lint).
+      # ESLint over the repo (lint).
       - run: pnpm lint
-      # Runs in CI: accessibility lint over src (lint:a11y).
+      # Accessibility lint over src (lint:a11y).
       - run: pnpm lint:a11y
-      # Runs in CI: Prettier format check (format:check).
+      # Prettier format check (format:check).
       - run: pnpm format:check
       - run: pnpm exec playwright install --with-deps chromium
-      # Runs in CI: the Playwright specs under tests/ (test:wcag), including the WCAG audit.
+      # Playwright specs under tests/ (test:wcag), including the WCAG audit.
       - run: pnpm test:wcag
-      # Runs in CI: production build (build). The script also runs package-safety tests, a type-check, an SSR build and prerender.
+      # Production build (build). The script also runs package-safety tests, a type-check, an SSR build and prerender.
       - run: pnpm build
         env:
           VITE_APP_URL: ${{ vars.VITE_APP_URL || 'https://app.fideslayer.com' }}
-      # Runs in CI: Playwright run of the same specs (screenshots:test), with screenshot checks against committed baselines.
+      # Playwright run of the same specs (screenshots:test), with screenshot checks against committed baselines.
       - run: pnpm screenshots:test
       # The test run writes a missing baseline: reject new or changed images.
       - name: Require committed screenshot baselines
