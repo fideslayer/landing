@@ -1,32 +1,44 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { after, before } from "node:test";
+import { createServer } from "vite";
 import { readText } from "../shared/contract-fixtures.mjs";
 
-const prerenderEntryUrl = new URL(
-  "../../src/entry/prerender.tsx",
-  import.meta.url,
-);
 const prerenderBuildUrl = new URL("../prerender.mjs", import.meta.url);
+const root = '<div id="root"></div>';
+const page = `<html><head><title>Old</title></head><body>${root}</body></html>`;
+const pageWithoutHeadEnd = page.replace("</head>", "");
 
-test("renderDocument and renderNotFound refuse a template without </head>", async () => {
-  const entry = await readText(prerenderEntryUrl);
+let server;
+let entry;
 
-  const guards = entry.match(/!template\.includes\("<\/head>"\)/g) ?? [];
-  assert.equal(
-    guards.length,
-    2,
-    "Both renderDocument and renderNotFound must check the template for </head> before they replace it.",
-  );
-  assert.match(
-    entry,
-    /throw new PrerenderError\("page template has no <\/head>"\)/,
-    "renderDocument must throw PrerenderError when the template has no </head>.",
-  );
-  assert.match(
-    entry,
-    /throw new PrerenderError\("404 template has no <\/head>"\)/,
-    "renderNotFound must throw PrerenderError when the template has no </head>.",
-  );
+before(async () => {
+  server = await createServer({
+    appType: "custom",
+    logLevel: "error",
+    optimizeDeps: { noDiscovery: true },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+  });
+  entry = await server.ssrLoadModule("/src/entry/prerender.tsx");
+});
+
+after(() => server?.close());
+
+test("renderDocument fills a template and refuses one without </head>", () => {
+  const { path } = entry.ROUTES[0];
+
+  assert.match(entry.renderDocument(page, path), /<link rel="canonical"/);
+  assert.throws(() => entry.renderDocument(pageWithoutHeadEnd, path), {
+    name: "PrerenderError",
+    message: "page template has no </head>",
+  });
+});
+
+test("renderNotFound fills a template and refuses one without </head>", () => {
+  assert.match(entry.renderNotFound(page), /<title>Page not found/);
+  assert.throws(() => entry.renderNotFound(pageWithoutHeadEnd), {
+    name: "PrerenderError",
+    message: "404 template has no </head>",
+  });
 });
 
 test("the build keeps the one-h1 check and the title check", async () => {
