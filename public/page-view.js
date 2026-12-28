@@ -23,5 +23,5 @@ const POSTHOG_TOKEN = ""; // shortcut: empty until the owner sets the public pro
     }),
     keepalive: true,
     referrerPolicy: "no-referrer",
-  }).catch(() => null); // a lost page view is acceptable
+  }).catch((err) => console.error("page-view: send failed; trace=page-view-send", err)); // a lost page view is acceptable
 })();
