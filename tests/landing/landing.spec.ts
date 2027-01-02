@@ -36,3 +36,23 @@ test("hero says sign-in uses an email code, no password", async ({ page }) => {
     page.getByRole("link", { name: "three setup steps" }),
   ).toHaveAttribute("href", "#setup");
 });
+
+test("Flow sentence comes before the first tool name on the rendered page", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const flow = page.locator("p", { hasText: "A Flow is a list of steps." });
+  await expect(flow).toHaveCount(1);
+  await expect(flow.locator(".tool-names")).toHaveCount(0);
+  await expect(page.locator(".tool-names").first()).toHaveCount(1);
+  const before = await flow.evaluate((element) => {
+    const tool = document.querySelector(".tool-names");
+    return (
+      tool !== null &&
+      (element.compareDocumentPosition(tool) &
+        Node.DOCUMENT_POSITION_FOLLOWING) !==
+        0
+    );
+  });
+  expect(before).toBe(true);
+});
